@@ -12,9 +12,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Zen+Old+Mincho:wght@400;600&family=Noto+Sans+JP:wght@300;400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&display=swap"
     />
-    <!-- 全体はわびさびのスタイル、作品バナーは元の構成を専用CSSで表示 -->
+    <!-- 全体のUIは wabi.css、作品バナーは元の構成を専用CSSで表示 -->
     <link rel="stylesheet" href="./src/wabi.css" />
     <link rel="stylesheet" href="./src/work-banners.css" />
     <link rel="stylesheet" href="./src/work-transitions.css" />
@@ -22,55 +22,56 @@
   </head>
   <body>
     <header class="w-head">
-      <a class="w-logo" href="#top">石井 青泊</a>
+      <div class="w-head-slot">
+        <a class="w-logo" href="#top">石井 青泊<span>Kiyoto Ishii</span></a>
+        <p class="w-now" aria-hidden="true"><span class="w-now-num">01</span><span class="w-now-title"></span></p>
+      </div>
       <nav class="w-nav" aria-label="メイン">
         <a href="#works">作品</a><a href="#about">人となり</a><a href="#contact">連絡先</a>
       </nav>
+      <span class="w-progress" aria-hidden="true"></span>
     </header>
 
     <main id="top">
       <!-- ===== 序 ===== -->
       <section class="w-hero" aria-label="はじめに">
-        <h1 class="w-hero-copy">使う人が迷わない画面を、<br />情報の整理から。</h1>
-        <figure class="w-hero-photo">
-          <img src="./profile/profile.jpg" alt="石井青泊のプロフィール写真" fetchpriority="high" />
-        </figure>
-        <div class="w-hero-name">
-          <p class="w-hero-jp">石井 青泊</p>
-          <p class="w-hero-en">Kiyoto Ishii</p>
-          <p class="w-hero-role">UI/UXデザイナー志望<br />HAL東京 在学</p>
-        </div>
-        <p class="w-hero-years">作品集　二〇二四 — 二〇二六</p>
+        <p class="w-hero-kicker"><span>ポートフォリオ</span><span>2024 — 2026</span></p>
+        <h1 class="w-hero-copy">
+          <span class="w-line"><span>使う人が迷わない画面を、</span></span>
+          <span class="w-line"><span>情報の整理から。</span></span>
+        </h1>
+        <dl class="w-hero-facts">
+          <div><dt>名前</dt><dd>石井 青泊<span>Kiyoto Ishii</span></dd></div>
+          <div><dt>目指す職種</dt><dd>UI/UXデザイナー</dd></div>
+          <div><dt>所属</dt><dd>HAL東京 在学</dd></div>
+        </dl>
       </section>
 
-      <!-- ===== 目録 ===== -->
+      <!-- ===== 作品一覧 ===== -->
       <section class="w-index" id="works" aria-labelledby="index-title">
-        <div class="w-index-head">
-          <h2 id="index-title" class="w-vertical">目録</h2>
-          <p>
-            学校の課題や友人からの依頼、<br />
-            チームでの制作、個人開発。<br />
-            身近なきっかけから生まれた作品を、<br />
-            制作した順にまとめました。
-          </p>
-        </div>
+        <header class="w-section-head">
+          <p class="w-label">Works</p>
+          <h2 id="index-title">作品</h2>
+          <p class="w-section-text">学校の課題や友人からの依頼、チームでの制作、個人開発。身近なきっかけから生まれた作品を、制作した順にまとめました。</p>
+        </header>
         <ol class="w-index-list">
-          <li><a href="#work-01"><span class="n">一</span><span class="t">Eve</span><span class="k">Webデザイン</span><span class="d">2024.02</span></a></li>
-          <li><a href="#work-02"><span class="n">二</span><span class="t">Lumos &amp; Musk</span><span class="k">UI/UXデザイン ・ ブランド設計</span><span class="d">2025.06</span></a></li>
-          <li><a href="#work-03"><span class="n">三</span><span class="t">Beauty Portfolio</span><span class="k">ヒアリング ・ UIデザイン</span><span class="d">2025.12</span></a></li>
-          <li><a href="#work-04"><span class="n">四</span><span class="t">Sukima Keshiki</span><span class="k">情報設計 ・ UIデザイン ・ 実装</span><span class="d">2026.03</span></a></li>
-          <li><a href="#work-05"><span class="n">五</span><span class="t">Eve Player</span><span class="k">UIデザイン ・ React実装</span><span class="d">2026.04</span></a></li>
-          <li><a href="#work-06"><span class="n">六</span><span class="t">Hacolio</span><span class="k">企画 ・ UI/UX ・ 開発</span><span class="d">2026.09 開発中</span></a></li>
+          <li><a class="w-card" href="#work-01" data-work="work-01"><span class="w-card-media" aria-hidden="true"></span><span class="w-card-meta"><span class="n">01</span><span class="t">Eve</span><span class="d">2024.02</span><span class="k">Webデザイン</span></span></a></li>
+          <li><a class="w-card" href="#work-02" data-work="work-02"><span class="w-card-media" aria-hidden="true"></span><span class="w-card-meta"><span class="n">02</span><span class="t">Lumos &amp; Musk</span><span class="d">2025.06</span><span class="k">UI/UXデザイン ・ ブランド設計</span></span></a></li>
+          <li><a class="w-card" href="#work-03" data-work="work-03"><span class="w-card-media" aria-hidden="true"></span><span class="w-card-meta"><span class="n">03</span><span class="t">Beauty Portfolio</span><span class="d">2025.12</span><span class="k">ヒアリング ・ UIデザイン</span></span></a></li>
+          <li><a class="w-card" href="#work-04" data-work="work-04"><span class="w-card-media" aria-hidden="true"></span><span class="w-card-meta"><span class="n">04</span><span class="t">Sukima Keshiki</span><span class="d">2026.03</span><span class="k">情報設計 ・ UIデザイン ・ 実装</span></span></a></li>
+          <li><a class="w-card" href="#work-05" data-work="work-05"><span class="w-card-media" aria-hidden="true"></span><span class="w-card-meta"><span class="n">05</span><span class="t">Eve Player</span><span class="d">2026.04</span><span class="k">UIデザイン ・ React実装</span></span></a></li>
+          <li><a class="w-card" href="#work-06" data-work="work-06"><span class="w-card-media" aria-hidden="true"></span><span class="w-card-meta"><span class="n">06</span><span class="t">Hacolio</span><span class="d">2026.09 <small>開発中</small></span><span class="k">企画 ・ UI/UX ・ 開発</span></span></a></li>
         </ol>
       </section>
 
-      <!-- ===== 作品 一 ===== -->
-      <article class="w-work" id="work-01">
+      <!-- ===== 作品 01 ===== -->
+      <article class="w-work" id="work-01" data-num="01">
         <header class="w-work-title">
-          <span class="w-work-num">一</span>
-          <h2 class="w-vertical">Eve</h2>
-          <span class="w-work-date">2024.02</span>
-          <span class="w-scroll-cue" aria-hidden="true"><span>Scroll</span><span>↓</span></span>
+          <p class="w-work-index"><span class="w-work-num">01</span><span class="w-work-total">/ 06</span></p>
+          <h2>Eve</h2>
+          <p class="w-work-kind">Webデザイン</p>
+          <p class="w-work-date">2024.02</p>
+          <span class="w-scroll-cue" aria-hidden="true"><span>下へ</span></span>
         </header>
         <div class="w-work-opening">
           <div class="w-banner-shell">
@@ -99,7 +100,7 @@
                     <span class="cover-note" aria-hidden="true">Webサイト制作 — 2024</span
                     ></a
                   >
-              <div class="w-cover-bottom"><a href="#notes-01">制作ノートを開く</a></div>
+              <div class="w-cover-bottom"><p class="w-cover-meta"><span>学校課題</span><span>デザイン ・ 実装</span></p><a href="#notes-01">制作ノートを開く</a></div>
             </div>
           </div>
         </div>
@@ -139,13 +140,14 @@
         </div>
       </article>
 
-      <!-- ===== 作品 二 ===== -->
-      <article class="w-work is-reverse" id="work-02">
+      <!-- ===== 作品 02 ===== -->
+      <article class="w-work" id="work-02" data-num="02">
         <header class="w-work-title">
-          <span class="w-work-num">二</span>
-          <h2 class="w-vertical">Lumos &amp; Musk</h2>
-          <span class="w-work-date">2025.06</span>
-          <span class="w-scroll-cue" aria-hidden="true"><span>Scroll</span><span>↓</span></span>
+          <p class="w-work-index"><span class="w-work-num">02</span><span class="w-work-total">/ 06</span></p>
+          <h2>Lumos &amp; Musk</h2>
+          <p class="w-work-kind">UI/UXデザイン ・ ブランド設計</p>
+          <p class="w-work-date">2025.06</p>
+          <span class="w-scroll-cue" aria-hidden="true"><span>下へ</span></span>
         </header>
         <div class="w-work-opening">
           <div class="w-banner-shell">
@@ -183,7 +185,7 @@
                     </div>
                     </a
                   >
-              <div class="w-cover-bottom"><a href="#notes-02">制作ノートを開く</a></div>
+              <div class="w-cover-bottom"><p class="w-cover-meta"><span>学校課題</span><span>企画 ・ UI/UXデザイン ・ 実装</span></p><a href="#notes-02">制作ノートを開く</a></div>
             </div>
           </div>
         </div>
@@ -219,13 +221,14 @@
         </div>
       </article>
 
-      <!-- ===== 作品 三 ===== -->
-      <article class="w-work" id="work-03">
+      <!-- ===== 作品 03 ===== -->
+      <article class="w-work" id="work-03" data-num="03">
         <header class="w-work-title">
-          <span class="w-work-num">三</span>
-          <h2 class="w-vertical">Beauty Portfolio</h2>
-          <span class="w-work-date">2025.12</span>
-          <span class="w-scroll-cue" aria-hidden="true"><span>Scroll</span><span>↓</span></span>
+          <p class="w-work-index"><span class="w-work-num">03</span><span class="w-work-total">/ 06</span></p>
+          <h2>Beauty Portfolio</h2>
+          <p class="w-work-kind">ヒアリング ・ UIデザイン</p>
+          <p class="w-work-date">2025.12</p>
+          <span class="w-scroll-cue" aria-hidden="true"><span>下へ</span></span>
         </header>
         <div class="w-work-opening">
           <div class="w-banner-shell">
@@ -272,7 +275,7 @@
                       >ヘア作品集<br />2025 — 2026</span
                     ></a
                   >
-              <div class="w-cover-bottom"><a href="#notes-03">制作ノートを開く</a></div>
+              <div class="w-cover-bottom"><p class="w-cover-meta"><span>依頼制作</span><span>ヒアリング ・ デザイン ・ 実装</span></p><a href="#notes-03">制作ノートを開く</a></div>
             </div>
           </div>
         </div>
@@ -307,13 +310,14 @@
         </div>
       </article>
 
-      <!-- ===== 作品 四 ===== -->
-      <article class="w-work is-reverse" id="work-04">
+      <!-- ===== 作品 04 ===== -->
+      <article class="w-work" id="work-04" data-num="04">
         <header class="w-work-title">
-          <span class="w-work-num">四</span>
-          <h2 class="w-vertical">Sukima Keshiki</h2>
-          <span class="w-work-date">2026.03</span>
-          <span class="w-scroll-cue" aria-hidden="true"><span>Scroll</span><span>↓</span></span>
+          <p class="w-work-index"><span class="w-work-num">04</span><span class="w-work-total">/ 06</span></p>
+          <h2>Sukima Keshiki</h2>
+          <p class="w-work-kind">情報設計 ・ UIデザイン ・ 実装</p>
+          <p class="w-work-date">2026.03</p>
+          <span class="w-scroll-cue" aria-hidden="true"><span>下へ</span></span>
         </header>
         <div class="w-work-opening">
           <div class="w-banner-shell">
@@ -349,7 +353,7 @@
                       >35°41′ N / 139°41′ E<br />バイクコミュニティ</span
                     ></a
                   >
-              <div class="w-cover-bottom"><a href="#notes-04">制作ノートを開く</a></div>
+              <div class="w-cover-bottom"><p class="w-cover-meta"><span>チーム制作</span><span>情報設計（中心）・ UIデザイン ・ フロントエンド開発</span></p><a href="#notes-04">制作ノートを開く</a></div>
             </div>
           </div>
         </div>
@@ -383,13 +387,14 @@
         </div>
       </article>
 
-      <!-- ===== 作品 五 ===== -->
-      <article class="w-work" id="work-05">
+      <!-- ===== 作品 05 ===== -->
+      <article class="w-work" id="work-05" data-num="05">
         <header class="w-work-title">
-          <span class="w-work-num">五</span>
-          <h2 class="w-vertical">Eve Player</h2>
-          <span class="w-work-date">2026.04</span>
-          <span class="w-scroll-cue" aria-hidden="true"><span>Scroll</span><span>↓</span></span>
+          <p class="w-work-index"><span class="w-work-num">05</span><span class="w-work-total">/ 06</span></p>
+          <h2>Eve Player</h2>
+          <p class="w-work-kind">UIデザイン ・ React実装</p>
+          <p class="w-work-date">2026.04</p>
+          <span class="w-scroll-cue" aria-hidden="true"><span>下へ</span></span>
         </header>
         <div class="w-work-opening">
           <div class="w-banner-shell">
@@ -403,7 +408,7 @@
                     <div class="device-phone player-cover-phone"><div class="device-screen"><img src="./work06-eve-player/mobile.png" alt="Eve Playerのスマートフォン用プレイヤー画面" loading="lazy" /></div><span class="phone-speaker" aria-hidden="true"></span></div>
                     <span class="player-cover-edition" aria-hidden="true">楽曲を選ぶ / 聴く<br>2026 — React / 音楽体験</span>
                   </a>
-              <div class="w-cover-bottom"><a href="#notes-05">制作ノートを開く</a></div>
+              <div class="w-cover-bottom"><p class="w-cover-meta"><span>学校課題</span><span>企画 ・ デザイン ・ React実装</span></p><a href="#notes-05">制作ノートを開く</a></div>
             </div>
           </div>
         </div>
@@ -439,13 +444,14 @@
         </div>
       </article>
 
-      <!-- ===== 作品 六 ===== -->
-      <article class="w-work is-reverse is-phone" id="work-06">
+      <!-- ===== 作品 06 ===== -->
+      <article class="w-work is-phone" id="work-06" data-num="06">
         <header class="w-work-title">
-          <span class="w-work-num">六</span>
-          <h2 class="w-vertical">Hacolio</h2>
-          <span class="w-work-date">2026.09 開発中</span>
-          <span class="w-scroll-cue" aria-hidden="true"><span>Scroll</span><span>↓</span></span>
+          <p class="w-work-index"><span class="w-work-num">06</span><span class="w-work-total">/ 06</span></p>
+          <h2>Hacolio</h2>
+          <p class="w-work-kind">企画 ・ UI/UX ・ 開発</p>
+          <p class="w-work-date">2026.09 開発中</p>
+          <span class="w-scroll-cue" aria-hidden="true"><span>下へ</span></span>
         </header>
         <div class="w-work-opening">
           <div class="w-banner-shell">
@@ -466,7 +472,7 @@
                     <div class="device-phone hacolio-home-phone"><div class="device-screen"><img loading="lazy" src="./work05-hacolio/onboarding.png" alt="Hacolioのオンボーディング画面" /></div><span class="phone-speaker" aria-hidden="true"></span></div>
                     <div class="device-phone hacolio-chat-phone"><div class="device-screen"><div class="chat-screen-crop"><img loading="lazy" src="./cover-assets/hacolio-chat.png" alt="Hacolioのグループチャット画面" /></div></div><span class="phone-speaker" aria-hidden="true"></span></div>
                   </a>
-              <div class="w-cover-bottom"><a href="#notes-06">制作ノートを開く</a></div>
+              <div class="w-cover-bottom"><p class="w-cover-meta"><span>個人開発 ・ 開発中</span><span>企画 ・ デザイン ・ フロントエンド ・ サーバー側の実装</span></p><a href="#notes-06">制作ノートを開く</a></div>
             </div>
           </div>
         </div>
@@ -512,34 +518,42 @@
 
       <!-- ===== 人となり ===== -->
       <section class="w-about" id="about" aria-labelledby="about-title">
-        <h2 id="about-title" class="w-vertical">人となり</h2>
+        <header class="w-section-head">
+          <p class="w-label">About</p>
+          <h2 id="about-title">人となり</h2>
+        </header>
         <figure class="w-about-portrait">
           <img src="./profile/profile.jpg" alt="雪景色の中で過ごす石井青泊" loading="lazy" />
-          <figcaption>
-            <span class="w-about-name">石井 青泊</span>
-            <span class="w-about-name-en">Kiyoto Ishii</span>
-            <span class="w-about-profile">HAL東京 ／ UI/UXデザイナー志望</span>
-          </figcaption>
         </figure>
         <div class="w-about-body">
-          <p class="w-about-lead">好きなものが、<br />つくるきっかけ。</p>
+          <p class="w-about-lead">
+            <span class="w-line"><span>好きなものが、</span></span>
+            <span class="w-line"><span>つくるきっかけ。</span></span>
+          </p>
           <p>HAL東京でWebデザインを学びながら、UI/UXデザイナーを目指しています。好きなアーティストのサイト、友人から頼まれたポートフォリオ、自分で使いたくて作り始めたアプリ。身近なきっかけから制作を続けてきました。</p>
           <p>チーム制作ではMiroで意見を整理し、情報設計を中心になって進めました。何を、どの順番で見せれば迷わないか。画面をつくる前に、その流れを考えるところから始めるようにしています。デザインした画面は自分で実装まで行い、触ったときの感覚も確かめています。</p>
-          <ul class="w-skills"><li>UI/UXデザイン</li><li>情報設計</li><li>Webデザイン</li><li>フロントエンド実装</li></ul>
+          <dl class="w-about-facts">
+            <div><dt>名前</dt><dd>石井 青泊<span>Kiyoto Ishii</span></dd></div>
+            <div><dt>所属</dt><dd>HAL東京</dd></div>
+            <div><dt>できること</dt><dd><ul class="w-skills"><li>UI/UXデザイン</li><li>情報設計</li><li>Webデザイン</li><li>フロントエンド実装</li></ul></dd></div>
+          </dl>
         </div>
       </section>
 
       <!-- ===== 連絡先 ===== -->
       <section class="w-contact" id="contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">ご連絡</h2>
-        <p>最後まで見ていただき、ありがとうございます。<br />選考や制作についてのご連絡は、こちらへお願いいたします。</p>
-        <a class="w-mail" href="mailto:kiyotoishii1124@gmail.com">kiyotoishii1124@gmail.com</a>
+        <header class="w-section-head">
+          <p class="w-label">Contact</p>
+          <h2 id="contact-title">ご連絡</h2>
+          <p class="w-section-text">最後まで見ていただき、ありがとうございます。選考や制作についてのご連絡は、こちらへお願いいたします。</p>
+        </header>
+        <a class="w-mail" href="mailto:kiyotoishii1124@gmail.com"><span>kiyotoishii1124@gmail.com</span><span class="w-mail-arrow" aria-hidden="true">→</span></a>
         <ul class="w-social">
-          <li><a href="https://github.com/letons11mrty" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://www.instagram.com/kiy0o_o0harapeco/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://student.redesigner.jp/students/a2cff08ab295af5a9fed467bef353e15" target="_blank" rel="noopener">ReDesigner</a></li>
+          <li><a href="https://github.com/letons11mrty" target="_blank" rel="noopener">GitHub<span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.instagram.com/kiy0o_o0harapeco/" target="_blank" rel="noopener">Instagram<span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://student.redesigner.jp/students/a2cff08ab295af5a9fed467bef353e15" target="_blank" rel="noopener">ReDesigner<span aria-hidden="true">↗</span></a></li>
         </ul>
-        <footer class="w-foot"><span>© 2026 石井 青泊</span><a href="#top">上へ戻る</a></footer>
+        <footer class="w-foot"><span>© 2026 石井 青泊</span><a href="#top">ページの先頭へ ↑</a></footer>
       </section>
     </main>
 
