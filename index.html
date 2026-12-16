@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500&display=swap">
   <link rel="stylesheet" href="./src/demo-invite.css">
   <link rel="stylesheet" href="./src/site.css">
+  <!-- 最初の描画から動きの準備をしておく（完成した画面が一瞬見えないように）。site.js が読めないときは元に戻す -->
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip" href="#works">作品へ移動</a>
@@ -33,7 +35,7 @@
   <main id="top">
     <!-- ===== 序 ===== -->
     <section class="hero" aria-labelledby="hero-title">
-      <p class="hero-role">UI/UXデザイナー志望 <br>HAL東京</p>
+      <p class="hero-role"><mark class="mk is-drawn"><span>HAL東京</span></mark> <mark class="mk is-drawn"><span>UI/UXデザイナー志望</span></mark></p>
       <h1 class="hero-copy" id="hero-title" aria-label="Kiyoto Ishii（石井 青泊）"><span class="ln" aria-hidden="true"><span><i>K</i><i style="--k:-.004em">i</i><i style="--k:.004em">y</i><i style="--k:-.008em">o</i><i style="--k:.004em">t</i><i>o</i></span></span><span class="ln" aria-hidden="true"><span><i>I</i><i style="--k:-.01em">s</i><i>h</i><i>i</i><i style="--k:.006em">i</i></span></span></h1>
       <p class="reel-label">作品・6点<span>制作した順</span></p>
       <ol class="reel" aria-label="作品一覧">
@@ -51,7 +53,7 @@
     <!-- ===== 01 Eve ===== -->
     <article class="work is-a" id="work-01" data-title="Eve" aria-labelledby="work-01-title">
       <header class="work-head">
-        <p class="work-tag"><span class="ph">好きなアーティストの世界観を、</span><span class="ph">Webで表現する。</span></p>
+        <p class="work-tag"><span class="ph"><mark class="mk"><span>好きなアーティストの世界観</span></mark>を、</span><span class="ph">Webで表現する。</span></p>
         <dl class="work-meta">
           <div><dt>時期</dt><dd>2024.02</dd></div>
           <div><dt>制作</dt><dd>学校課題</dd></div>
@@ -81,12 +83,12 @@
           </ol>
         </section>
         <div class="work-foot">
-          <div class="demo-box"><button class="demo" type="button" data-src="./media/work01-eve/eve.mp4" data-poster="./media/work01-eve/current-profile.png" data-label="Eveの操作デモ"><img src="./media/work01-eve/current-profile.png" alt="" loading="lazy"><span>改良前の操作デモを再生</span></button></div>
+          <div class="demo-box"><button class="demo" type="button" data-src="./media/work01-eve/eve.mp4" data-poster="./media/work01-eve/current-profile.png" data-label="Eveの操作デモ"><img src="./media/work01-eve/current-profile.png" alt="" loading="lazy" width="1425" height="990"><span>改良前の操作デモを再生</span></button></div>
           <div class="more">
             <ul class="thumbs">
-              <li><a href="./media/work01-eve/v2/discography.webp"><img src="./media/work01-eve/v2/discography.webp" alt="Eveの作品一覧ページ" loading="lazy"><span>ディスコグラフィー</span></a></li>
-              <li><a href="./media/work01-eve/v2/live.webp"><img src="./media/work01-eve/v2/live.webp" alt="次のライブまでの日数を出すページ" loading="lazy"><span>ライブ</span></a></li>
-              <li><a href="./media/work01-eve/v2/mobile.webp"><img src="./media/work01-eve/v2/mobile.webp" alt="Eveのスマートフォン画面" loading="lazy"><span>スマートフォン</span></a></li>
+              <li><a href="./media/work01-eve/v2/discography.webp"><img src="./media/work01-eve/v2/discography.webp" alt="Eveの作品一覧ページ" loading="lazy" width="1440" height="900"><span>ディスコグラフィー</span></a></li>
+              <li><a href="./media/work01-eve/v2/live.webp"><img src="./media/work01-eve/v2/live.webp" alt="次のライブまでの日数を出すページ" loading="lazy" width="1440" height="900"><span>ライブ</span></a></li>
+              <li><a href="./media/work01-eve/v2/mobile.webp"><img src="./media/work01-eve/v2/mobile.webp" alt="Eveのスマートフォン画面" loading="lazy" width="780" height="1688"><span>スマートフォン</span></a></li>
             </ul>
           </div>
           <div class="info">
@@ -101,7 +103,7 @@
     <!-- ===== 02 Lumos & Musk ===== -->
     <article class="work is-b" id="work-02" data-title="Lumos &amp; Musk" aria-labelledby="work-02-title">
       <header class="work-head">
-        <p class="work-tag"><span class="ph">香りを体験してから選ぶ、</span><span class="ph">架空のフレグランスブランド。</span></p>
+        <p class="work-tag"><span class="ph"><mark class="mk"><span>香りを体験してから選ぶ</span></mark>、</span><span class="ph">架空のフレグランスブランド。</span></p>
         <dl class="work-meta">
           <div><dt>時期</dt><dd>2025.06</dd></div>
           <div><dt>制作</dt><dd>学校課題</dd></div>
@@ -131,12 +133,12 @@
           </ol>
         </section>
         <div class="work-foot">
-          <div class="demo-box"><button class="demo" type="button" data-src="./media/work02-lumos/lumos.mp4" data-poster="./media/work02-lumos/current-shop.png" data-label="Lumos & Muskの操作デモ"><img src="./media/work02-lumos/current-shop.png" alt="" loading="lazy"><span>改良前の操作デモを再生</span></button></div>
+          <div class="demo-box"><button class="demo" type="button" data-src="./media/work02-lumos/lumos.mp4" data-poster="./media/work02-lumos/current-shop.png" data-label="Lumos & Muskの操作デモ"><img src="./media/work02-lumos/current-shop.png" alt="" loading="lazy" width="1425" height="990"><span>改良前の操作デモを再生</span></button></div>
           <div class="more">
             <ul class="thumbs">
-              <li><a href="./media/work02-lumos/v2/shop.webp"><img src="./media/work02-lumos/v2/shop.webp" alt="Lumos & Muskの商品一覧画面" loading="lazy"><span>香りを選ぶ</span></a></li>
-              <li><a href="./media/work02-lumos/v2/discovery.webp"><img src="./media/work02-lumos/v2/discovery.webp" alt="Lumos & Muskの香りの診断画面" loading="lazy"><span>香りの診断</span></a></li>
-              <li><a href="./media/work02-lumos/v2/reservation.webp"><img src="./media/work02-lumos/v2/reservation.webp" alt="Lumos & Muskの空間体験予約画面" loading="lazy"><span>空間体験の予約</span></a></li>
+              <li><a href="./media/work02-lumos/v2/shop.webp"><img src="./media/work02-lumos/v2/shop.webp" alt="Lumos & Muskの商品一覧画面" loading="lazy" width="1440" height="900"><span>香りを選ぶ</span></a></li>
+              <li><a href="./media/work02-lumos/v2/discovery.webp"><img src="./media/work02-lumos/v2/discovery.webp" alt="Lumos & Muskの香りの診断画面" loading="lazy" width="1440" height="900"><span>香りの診断</span></a></li>
+              <li><a href="./media/work02-lumos/v2/reservation.webp"><img src="./media/work02-lumos/v2/reservation.webp" alt="Lumos & Muskの空間体験予約画面" loading="lazy" width="1440" height="900"><span>空間体験の予約</span></a></li>
             </ul>
           </div>
           <div class="info">
@@ -150,7 +152,7 @@
     <!-- ===== 03 Beauty Portfolio ===== -->
     <article class="work is-c" id="work-03" data-title="Beauty Portfolio" aria-labelledby="work-03-title">
       <header class="work-head">
-        <p class="work-tag"><span class="ph">友人の作品と雰囲気を伝え、</span><span class="ph">依頼につなげるポートフォリオ。</span></p>
+        <p class="work-tag"><span class="ph">友人の作品と雰囲気を伝え、</span><span class="ph"><mark class="mk"><span>依頼につなげる</span></mark>ポートフォリオ。</span></p>
         <dl class="work-meta">
           <div><dt>時期</dt><dd>2025.12</dd></div>
           <div><dt>制作</dt><dd>依頼制作</dd></div>
@@ -169,11 +171,11 @@
           <section><h3>ワイヤーフレームを見ながら話す</h3><p>依頼者はWeb制作やFigmaに馴染みがなかったため、まず自分でワイヤーフレームを作り、完成形を想像してもらいました。「何を見せたいか」「どこを変えたいか」を画面を見ながら繰り返し確認し、依頼者の雰囲気と作品の見やすさを両立できるよう構成を調整しました。</p></section>
         </div>
         <div class="work-foot">
-          <div class="demo-box"><button class="demo" type="button" data-src="./media/work04-beauty/beauty-portfolio.mp4" data-poster="./media/reel/demo-03.webp" data-label="Beauty Portfolioの操作デモ"><img src="./media/reel/demo-03.webp" alt="" loading="lazy"><span>操作デモを再生</span></button></div>
+          <div class="demo-box"><button class="demo" type="button" data-src="./media/work04-beauty/beauty-portfolio.mp4" data-poster="./media/reel/demo-03.webp" data-label="Beauty Portfolioの操作デモ"><img src="./media/reel/demo-03.webp" alt="" loading="lazy" width="1280" height="720"><span>操作デモを再生</span></button></div>
           <div class="more">
             <ul class="thumbs">
-              <li><a href="./media/work04-beauty/current-works.png"><img src="./media/work04-beauty/current-works.png" alt="Miyu Asanoの作品一覧ページ" loading="lazy"><span>作品一覧</span></a></li>
-              <li><a href="./media/cover-assets/beauty-mobile-clean.png"><img src="./media/cover-assets/beauty-mobile-clean.png" alt="Miyu Asanoのスマートフォン画面" loading="lazy"><span>スマートフォン</span></a></li>
+              <li><a href="./media/work04-beauty/current-works.png"><img src="./media/work04-beauty/current-works.png" alt="Miyu Asanoの作品一覧ページ" loading="lazy" width="1425" height="990"><span>作品一覧</span></a></li>
+              <li><a href="./media/cover-assets/beauty-mobile-clean.png"><img src="./media/cover-assets/beauty-mobile-clean.png" alt="Miyu Asanoのスマートフォン画面" loading="lazy" width="780" height="1688"><span>スマートフォン</span></a></li>
             </ul>
           </div>
           <div class="info">
@@ -187,7 +189,7 @@
     <!-- ===== 04 Sukima Keshiki ===== -->
     <article class="work is-d" id="work-04" data-title="Sukima Keshiki" aria-labelledby="work-04-title">
       <header class="work-head">
-        <p class="work-tag"><span class="ph">チームの意見を情報設計にまとめた、</span><span class="ph">バイクコミュニティアプリ。</span></p>
+        <p class="work-tag"><span class="ph"><mark class="mk"><span>チームの意見を情報設計にまとめた</span></mark>、</span><span class="ph">バイクコミュニティアプリ。</span></p>
         <dl class="work-meta">
           <div><dt>時期</dt><dd>2026.03</dd></div>
           <div><dt>制作</dt><dd>チーム制作</dd></div>
@@ -202,15 +204,15 @@
       <div class="work-body">
         <p class="lead">U22プログラミング・コンテストに向けてチームで制作した、バイクコミュニティアプリです。Miroをチームに導入して情報設計を中心になって進め、UIデザインとフロントエンド開発まで担当しました。</p>
         <div class="points">
-          <figure class="thumbs work-fig"><a href="./media/work03-sukima/miro.png"><img src="./media/work03-sukima/miro.png" alt="MiroでまとめたSukima Keshikiの情報設計" loading="lazy"><span>Miroで整理した情報設計</span></a></figure>
+          <figure class="thumbs work-fig"><a href="./media/work03-sukima/miro.png"><img src="./media/work03-sukima/miro.png" alt="MiroでまとめたSukima Keshikiの情報設計" loading="lazy" width="852" height="712"><span>Miroで整理した情報設計</span></a></figure>
           <section><h3>Miroを導入し、意見を情報設計に落とし込む</h3><p>メンバーの考えを一か所に集めるため、Miroをチームに導入しました。「どんな導線にしたいか」「何を載せたいか」といった意見を整理し、必要なコンテンツと操作の流れを組み立てる情報設計を中心になって進めました。その設計をもとに、FigmaでのUIデザインからフロントエンドの実装まで担当しています。</p></section>
           <section><h3>画面が具体化した段階での共有</h3><p>振り返ると、情報設計の段階だけでなく、Figmaで画面が具体化した段階でもメンバーと導線を確認し、認識を揃える必要がありました。コンテストの結果は目標に届きませんでしたが、制作をやり切るなかで、設計途中の共有と確認の大切さを学びました。</p></section>
         </div>
         <div class="work-foot">
-          <div class="demo-box"><button class="demo" type="button" data-src="./media/work03-sukima/sukima.mp4" data-poster="./media/reel/demo-04.webp" data-label="Sukima Keshikiの操作デモ"><img src="./media/reel/demo-04.webp" alt="" loading="lazy"><span>操作デモを再生</span></button></div>
+          <div class="demo-box"><button class="demo" type="button" data-src="./media/work03-sukima/sukima.mp4" data-poster="./media/reel/demo-04.webp" data-label="Sukima Keshikiの操作デモ"><img src="./media/reel/demo-04.webp" alt="" loading="lazy" width="1280" height="720"><span>操作デモを再生</span></button></div>
           <div class="more">
             <ul class="thumbs">
-              <li><a href="./media/work03-sukima/current-login.png"><img src="./media/work03-sukima/current-login.png" alt="Sukima Keshikiのログイン画面" loading="lazy"><span>ログイン</span></a></li>
+              <li><a href="./media/work03-sukima/current-login.png"><img src="./media/work03-sukima/current-login.png" alt="Sukima Keshikiのログイン画面" loading="lazy" width="1440" height="1000"><span>ログイン</span></a></li>
             </ul>
           </div>
           <div class="info">
@@ -223,7 +225,7 @@
     <!-- ===== 05 Eve Player ===== -->
     <article class="work is-e" id="work-05" data-title="Eve Player" aria-labelledby="work-05-title">
       <header class="work-head">
-        <p class="work-tag"><span class="ph">レコードを選ぶように、</span><span class="ph">音楽を探して聴くプレイヤー。</span></p>
+        <p class="work-tag"><span class="ph"><mark class="mk"><span>レコードを選ぶように</span></mark>、</span><span class="ph">音楽を探して聴くプレイヤー。</span></p>
         <dl class="work-meta">
           <div><dt>時期</dt><dd>2026.04</dd></div>
           <div><dt>制作</dt><dd>学校課題</dd></div>
@@ -242,11 +244,11 @@
           <section><h3>聴く前の、選ぶ時間も楽しむ</h3><p>ReactとAPIを使い、レコード型のプレイヤーやジャケットが並ぶコレクション画面を制作しました。音楽を聴くだけでなく、ジャケットを眺めながら曲を探す時間も楽しめるアプリを目指しました。</p></section>
         </div>
         <div class="work-foot">
-          <div class="demo-box"><button class="demo" type="button" data-src="./media/work06-eve-player/eve-player.mp4" data-poster="./media/reel/demo-05.webp" data-label="Eve Playerの操作デモ"><img src="./media/reel/demo-05.webp" alt="" loading="lazy"><span>操作デモを再生</span></button></div>
+          <div class="demo-box"><button class="demo" type="button" data-src="./media/work06-eve-player/eve-player.mp4" data-poster="./media/reel/demo-05.webp" data-label="Eve Playerの操作デモ"><img src="./media/reel/demo-05.webp" alt="" loading="lazy" width="1280" height="720"><span>操作デモを再生</span></button></div>
           <div class="more">
             <ul class="thumbs">
-              <li><a href="./media/work06-eve-player/shelf.png"><img src="./media/work06-eve-player/shelf.png" alt="ジャケットを並べたEve Playerのレコード棚" loading="lazy"><span>レコードを探す</span></a></li>
-              <li><a href="./media/work06-eve-player/player.png"><img src="./media/work06-eve-player/player.png" alt="Eve Playerのレコード型プレイヤー" loading="lazy"><span>レコードを聴く</span></a></li>
+              <li><a href="./media/work06-eve-player/shelf.png"><img src="./media/work06-eve-player/shelf.png" alt="ジャケットを並べたEve Playerのレコード棚" loading="lazy" width="1440" height="900"><span>レコードを探す</span></a></li>
+              <li><a href="./media/work06-eve-player/player.png"><img src="./media/work06-eve-player/player.png" alt="Eve Playerのレコード型プレイヤー" loading="lazy" width="1440" height="900"><span>レコードを聴く</span></a></li>
             </ul>
           </div>
           <div class="info">
@@ -262,7 +264,7 @@
     <!-- ===== 06 Hacolio ===== -->
     <article class="work is-f" id="work-06" data-title="Hacolio" aria-labelledby="work-06-title">
       <header class="work-head">
-        <p class="work-tag"><span class="ph">しまった場所が、</span><span class="ph">街の建物から見つかる持ち物管理アプリ。</span></p>
+        <p class="work-tag"><span class="ph">しまった場所が、</span><span class="ph"><mark class="mk"><span>街の建物から見つかる</span></mark>持ち物管理アプリ。</span></p>
         <dl class="work-meta">
           <div><dt>時期</dt><dd>2026.09<em>開発中</em></dd></div>
           <div><dt>制作</dt><dd>個人開発</dd></div>
@@ -297,8 +299,8 @@
         <div class="work-foot">
           <div class="more">
             <ul class="thumbs">
-              <li><a href="./media/work05-hacolio/v2/chat.png"><img src="./media/work05-hacolio/v2/chat.png" alt="写真を送り合えるHacolioのグループチャット" loading="lazy"><span>グループチャット</span></a></li>
-              <li><a href="./media/work05-hacolio/v2/banner.png"><img src="./media/work05-hacolio/v2/banner.png" alt="Hacolioの紹介バナー。しまった場所が、見つかる街。" loading="lazy"><span>紹介バナー</span></a></li>
+              <li><a href="./media/work05-hacolio/v2/chat.png"><img src="./media/work05-hacolio/v2/chat.png" alt="写真を送り合えるHacolioのグループチャット" loading="lazy" width="390" height="844"><span>グループチャット</span></a></li>
+              <li><a href="./media/work05-hacolio/v2/banner.png"><img src="./media/work05-hacolio/v2/banner.png" alt="Hacolioの紹介バナー。しまった場所が、見つかる街。" loading="lazy" width="1200" height="630"><span>紹介バナー</span></a></li>
             </ul>
           </div>
           <div class="info">
@@ -374,7 +376,7 @@
     <p class="demo-invite-privacy">メールアドレスは招待メールの送信に使用し、アプリには保存しません。デモでは写真・AIなど一部の機能は利用できません。</p>
   </dialog>
 
-  <script src="./src/site.js" defer></script>
+  <script src="./src/site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
   <script src="./src/demo-config.js" defer></script>
   <script src="./src/demo-invite.js" defer></script>
 </body>

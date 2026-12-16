@@ -139,6 +139,20 @@
     targets.forEach((el) => el.classList.add('is-in'));
   }
 
+  /* ---------- 強調の帯：紹介文が読める高さまで来たら、1度だけ引く ---------- */
+  const marks = document.querySelectorAll('.mk:not(.is-drawn)');
+  if ('IntersectionObserver' in window && !reduced.matches) {
+    const draw = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      draw.unobserve(entry.target);
+      // 文字が浮かび上がってから引き始める
+      setTimeout(() => entry.target.classList.add('is-drawn'), 450);
+    }), { rootMargin: '0px 0px -22% 0px' });
+    marks.forEach((el) => draw.observe(el));
+  } else {
+    marks.forEach((el) => el.classList.add('is-drawn'));
+  }
+
   // ---- 過去と現在：つまみで見比べる ----
   document.querySelectorAll('.grow').forEach((grow) => {
     const cmp = grow.querySelector('.cmp');
