@@ -1,9 +1,10 @@
-const origin = import.meta.env.VITE_HACOLIO_DEMO_URL?.replace(/\/$/, '');
-const sitekey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
+(() => {
+const origin = window.portfolioDemo?.origin?.replace(/\/$/, '');
+const sitekey = window.portfolioDemo?.sitekey;
 const dialog = document.getElementById('demo-invite-dialog');
 const configured = origin === 'https://demo.hacolio.com' && Boolean(sitekey);
 
-if ((configured || import.meta.env.DEV) && dialog) {
+if (location.protocol !== 'file:' && (configured || ['localhost', '127.0.0.1'].includes(location.hostname)) && dialog) {
   const openers = [...document.querySelectorAll('[data-demo-open]')];
   const form = dialog.querySelector('form');
   const submit = form.querySelector('[type="submit"]');
@@ -106,3 +107,5 @@ if ((configured || import.meta.env.DEV) && dialog) {
     }
   });
 }
+
+})();

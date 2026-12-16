@@ -1,45 +1,35 @@
-# 石井 青泊 — わびさびポートフォリオ
+# 石井 青泊 — ポートフォリオ
 
-生成りの紙と墨色、縦書き、余白を使ったポートフォリオです。
-`portfolio-3d` の6作品の画像・動画・プロフィール写真と、添付の `eve-jpop.jpeg` を取り込んでいます。
+公開URL：https://letons11mrty.github.io/portfolio_ver1/
 
-## 起動
+白と黒を土台に、作品ごとにはっきりした1色を面で置いたポートフォリオです。
+
+## 起動とビルド
 
 ```powershell
 npm.cmd install
 npm.cmd run dev
-```
-
-表示されたローカルURLを開いてください。PowerShellでは `npm.cmd` を使用できます。
-
-## ビルド
-
-```powershell
 npm.cmd run build
-npm.cmd run preview
 ```
 
-`dist/` にHTML・CSS・JavaScriptと公開素材が出力されます。
-画像・動画のパスとビルド出力は相対パスにしているため、GitHub Pagesの `/portfolio_ver1/` 配下でも表示できます。
+`main` にpushすると、GitHub Actionsが `dist/` をGitHub Pagesに公開します。`dist/` に入るのは、`index.html` から読み込んでいるファイルだけです。
 
 ## 編集する場所
 
-Hacolioの「アプリを試す」はメールで24時間のデモ用アカウントへ招待します。公開に必要な設定とデモ専用サーバーの手順は [integrations/hacolio-demo/README.md](integrations/hacolio-demo/README.md) を参照してください。公開設定が未入力の場合、公開ビルドではボタンを非表示にし、開発時は送信できないプレビューを表示します。
+- `index.html` 6作品の内容、人となり、連絡先、Hacolioのデモ招待
+- `src/site.css` サイト全体の見た目。作品の色は `#work-01`〜`#work-06` の `--tint`（面）と `--on`（上の文字）
+- `src/site.js` 画面に乗せると実際のサイトに切り替わる動き、カーソルの案内、Hacolioの街、デモ動画（押すまで読み込まない）など
+- `media/` 画像と操作デモ
 
-- `index.html`：作品紹介、画面ギャラリー、リンク、プロフィール
-- `src/wabi.css`：わびさびのデザインとレスポンシブ表示
-- `src/work-banners.css`：元プロジェクトから移植した6作品のバナー。各作品の冒頭に表示
-- `src/work-transitions.css` / `src/work-page-switch.js`：表紙から制作ノートへの画面切り替え
-- `src/wabi.js`：押したときだけ再生する操作デモ、フェード
-- `public/profile/`：プロフィール写真
-- `public/work01-eve/` 〜 `public/work06-eve-player/`：作品の画像と動画
-- `public/cover-assets/`：スマートフォン画面などの補助素材
+Hacolioの「アプリを試す」に必要な設定とデモ専用サーバーの手順は [integrations/hacolio-demo/README.md](integrations/hacolio-demo/README.md) にあります。
 
-追加画面は各作品の「ほかの画面を見る」から開けます。画像を選ぶと原寸ファイルを別タブで表示します。
-操作デモはボタンを押すまで動画を読み込まず、音声をミュートして再生します。
+## 書体とグリッド
 
-各作品は表紙と制作ノートに分かれています。表紙で一度下へスクロールすると、約1秒で画面全体が上下にスライドしてノートへ切り替わります。ノート本文は通常どおりスクロールでき、先頭で上へ操作すると表紙に戻ります。タッチ操作、PageDown・PageUpキーにも対応します。「制作ノートを開く」「表紙に戻る」でも切り替わります。OSの「視差効果を減らす」設定では、アニメーションなしで切り替わります。
+- 最初の画面の名前はArchivo Black 400（名前に使う8文字だけを読み込み）、作品名・数字・英字はSwitzer、和文はZen Kaku Gothic New 400／500
+- 12列のグリッド。作品一覧は1点が2列分で、7列目の線に肩書きや情報をそろえています
+- 名前・作品名・メールアドレスの大きさは、画面の幅から計算します（`site.css` の `--name` と `--title`）。文字を変えるときは割る数も直します
+- 作品名とメールアドレスは1字ずつに分けて動かすため、字間の補正を `site.js` の `KERN` に持っています
 
-速いスクロールや慣性スクロールでもページの境界で止まるよう、切り替え中と操作が落ち着くまでスクロール位置を固定しています。境界処理と固定解除は `node --test` で確認できます。
+## 以前のデザイン
 
-元の `portfolio-3d` は変更していません。作品バナーのHTML・CSSを移植し、ページ全体はこのフォルダのわびさびデザインを使っています。ページの境界では1回の操作で画面全体を切り替え、制作ノートの本文は通常のスクロールで読めます。
+以前のデザインのファイル（`public/`、`src/wabi.css` など）は残してありますが、公開には使っていません。
