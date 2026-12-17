@@ -445,6 +445,36 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
 .is-b .grow-list { grid-column: 1 / 4; grid-row: 2; }
 .is-b .grow-head h3 { grid-column: 4 / 8; } .is-b .grow-head p { grid-column: 8 / 13; }
 
+/* ---------- 制作過程：比べた動画と、数字の一覧 ---------- */
+.study { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; margin-top: clamp(96px, 18svh, 200px); }
+.study h4 { margin: 0; font-size: calc(var(--m) + 1px); font-weight: 500; font-variation-settings: var(--mix-500); line-height: 1.55; letter-spacing: 0; word-break: auto-phrase; text-wrap: pretty; }
+.study-text p { margin-top: 12px; line-height: 1.95; color: var(--fg-2); text-autospace: normal; }
+.study-film { grid-column: 1 / 8; grid-row: 2 / 4; }
+.study-why, .study-pick { grid-column: 8 / 13; padding-left: 8%; }
+.study-why { grid-row: 2; }
+.study-pick { grid-row: 3; align-self: end; padding-block: 40px 44px; }
+.study-film video { display: block; width: 100%; height: auto; aspect-ratio: 944 / 834; object-fit: contain; background: #000; }
+.study-film figcaption { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; font-size: var(--s); line-height: 1.5; letter-spacing: .03em; }
+.study-toggle { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-right: -10px; padding: 0 10px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+.study-toggle[hidden] { display: none; }
+.study-toggle::before { content: ''; width: 10px; height: 12px; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.study-toggle.is-playing::before { clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%); }
+.study-toggle:hover { text-decoration: underline; text-underline-offset: 5px; }
+.study-toggle:focus-visible { outline: 2px solid var(--tint); outline-offset: -2px; }
+/* 数字の一覧：1枚のSVGを、案ごとの段に分けて見せる。採用した案だけ幅いっぱいに置く */
+.types { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: clamp(28px, 3.4vw, 56px); margin-top: clamp(48px, 6vw, 104px); }
+.types li { --y: 5.3%; grid-column: span 6; }
+.types li:nth-child(2) { --y: 52.4%; } .types li:nth-child(3) { --y: 99.4%; }
+.types .is-pick { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: baseline; }
+.type-set { display: block; grid-column: 1 / -1; aspect-ratio: 1190 / 140; overflow: hidden; background: #1450f5; }
+.type-set img { width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--y); }
+.types h4 { display: flex; align-items: baseline; gap: .6em; margin-top: 14px; }
+.types h4 b { font-size: var(--s); font-weight: 400; color: var(--fg-3); }
+.types h4 em { font-style: normal; font-size: var(--s); }
+.types p { margin-top: 4px; font-size: 14px; line-height: 1.85; color: var(--fg-2); }
+.types .is-pick h4 { grid-column: 1 / 4; font-size: var(--l); }
+.types .is-pick p { grid-column: 4 / 10; }
+
 /* ---------- ほかの画面：大きさと位置をずらして並べる ---------- */
 .work-foot { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: clamp(40px, 7vw, 120px); align-items: start; margin-top: clamp(96px, 18svh, 200px); }
 .more, .work-foot .thumbs { display: contents; }
@@ -629,6 +659,9 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
   .cmp, .is-b .cmp { grid-column: 1 / -1; grid-row: auto; }
   .grow-head h3, .is-b .grow-head h3 { grid-column: 1 / 6; } .grow-head p, .is-b .grow-head p { grid-column: 6 / 13; }
   .grow-list, .is-b .grow-list { grid-column: 1 / -1; grid-row: auto; margin-top: 24px; }
+  .study-film { grid-column: 1 / 8; }
+  .study-why, .study-pick { padding-left: 2%; }
+  .types .is-pick p { grid-column: 4 / 12; }
   .tools { grid-column: 1 / -1; grid-row: auto; }
   .tools dl { grid-column: 4 / -1; } .tools h3 { grid-column: 1 / 4; }
   .links, .rights, .sound-line { grid-column: 4 / -1; grid-row: auto; }
@@ -694,6 +727,17 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
   .grow { margin-top: 96px; }
   .grow-head h3, .is-b .grow-head h3, .grow-head p, .is-b .grow-head p { grid-column: 1 / -1; }
   .cmp, .is-b .cmp { margin: 0 calc(var(--gutter) * -1); }
+
+  /* 違和感 → 比べた動画 → 3案 → 選んだ理由 の順に縦へ */
+  .study { margin-top: 96px; }
+  .study-why, .study-film, .study-pick, .types { grid-row: auto; }
+  .study-why, .study-pick { grid-column: 3 / -1; padding: 0; }
+  .study-film { grid-column: 1 / -1; margin: 36px calc(var(--gutter) * -1) 0; }
+  .study-film figcaption { padding: 0 var(--gutter); }
+  .types { order: 1; margin-top: 36px; row-gap: 28px; }
+  .study-pick { order: 2; margin-top: 44px; }
+  .types li, .types .is-pick h4, .types .is-pick p { grid-column: 1 / -1; }
+  .types .is-pick { margin: 0; }
 
   .work-foot { margin-top: 96px; row-gap: 32px; }
   .work-foot .thumbs li:nth-child(n), .work-foot .demo-box { grid-row: auto; margin: 0; }

@@ -7,7 +7,7 @@ import {loadEnv} from 'vite';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const env = loadEnv('production',root,'VITE_');
 const html = await readFile(resolve(root,'index.html'),'utf8');
-const files = new Set(['index.html', ...Array.from(html.matchAll(/(?:href|src|data-poster|data-old|data-new)="\.\/((?:src|media)\/[^"]+)"/g), match => match[1])]);
+const files = new Set(['index.html', ...Array.from(html.matchAll(/(?:href|src|poster|data-poster|data-old|data-new)="\.\/((?:src|media)\/[^"]+)"/g), match => match[1])]);
 for (const file of files) {
   const out = resolve(root,'dist',file);
   await mkdir(dirname(out), {recursive:true});

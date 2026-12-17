@@ -119,7 +119,7 @@
 
   // ---- スクロールで現れる ----
   const groups = [
-    ['.work-head', false], ['.stage', false], ['.lead', false], ['.points section', true], ['.grow', false], ['.work-fig', false], ['.work-foot .demo-box, .work-foot .thumbs li, .info', false],
+    ['.work-head', false], ['.stage', false], ['.lead', false], ['.points section', true], ['.grow', false], ['.study', false], ['.work-fig', false], ['.work-foot .demo-box, .work-foot .thumbs li, .info', false],
     ['.about-photo', false], ['.about-text', false], ['.contact > *:not(footer)', true],
   ];
   const targets = [];
@@ -382,6 +382,32 @@
       video.play().catch(() => {});
       video.focus();
     });
+  });
+
+  // ---- 制作過程の動画：見えている間だけ再生する。自分で止めたら、押すまで動かさない ----
+  document.querySelectorAll('.study-film').forEach((film) => {
+    const video = film.querySelector('video');
+    const toggle = film.querySelector('.study-toggle');
+    if (!('IntersectionObserver' in window)) return; // 標準の操作ボタンのまま使う
+    let visible = false;
+    let wanted = !reduced.matches; // 動きを減らす設定では、完成した形の静止画を出しておく
+    video.controls = false;
+    video.muted = true;
+    toggle.hidden = false;
+    const paint = () => {
+      toggle.textContent = video.paused ? '再生' : '一時停止';
+      toggle.classList.toggle('is-playing', !video.paused);
+      toggle.setAttribute('aria-label', video.paused ? '比較動画を再生' : '比較動画を一時停止');
+    };
+    const sync = () => {
+      if (visible && wanted) video.play().catch(paint); // 自動再生できない端末では「再生」のまま残る
+      else video.pause();
+    };
+    ['play', 'pause'].forEach((type) => video.addEventListener(type, paint));
+    toggle.addEventListener('click', () => { wanted = video.paused; sync(); });
+    reduced.addEventListener('change', () => { wanted = !reduced.matches; sync(); });
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: .35 }).observe(video);
+    paint();
   });
 
   // ---- メールアドレスをコピー ----
