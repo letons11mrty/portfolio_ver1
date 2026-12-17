@@ -149,7 +149,7 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
   padding: calc(var(--bar) + clamp(10px, 2.4svh, 28px)) var(--gutter) clamp(14px, 2svh, 24px);
   transition: color 300ms;
 }
-.hero-role { grid-column: 7 / -1; align-self: start; justify-self: end; display: grid; justify-items: start; }
+.hero-role { grid-column: 7 / -1; align-self: start; justify-self: end; display: grid; justify-items: end; }
 
 /* ---------- 強調：黒い帯が左から右へ引かれ、通ったところから文字が白へ替わる ---------- */
 /* 帯（外側）と文字の塗り分け（内側）を同じ幅・同じ速さで動かす。折り返したときは、行の順に続けて引かれる */
