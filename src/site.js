@@ -120,7 +120,7 @@
   // ---- スクロールで現れる ----
   const groups = [
     ['.work-head', false], ['.stage', false], ['.lead', false], ['.points section', true], ['.grow', false], ['.study', false], ['.work-fig', false], ['.work-foot .demo-box, .work-foot .thumbs li, .info', false],
-    ['.about-photo', false], ['.about-text', false], ['.contact > *:not(footer)', true],
+    ['.about-photo', false], ['.about-text', false], ['.contact > *:not(footer, .is-letter)', true],
   ];
   const targets = [];
   groups.forEach(([selector, stagger]) => {
@@ -151,6 +151,43 @@
     marks.forEach((el) => draw.observe(el));
   } else {
     marks.forEach((el) => el.classList.add('is-drawn'));
+  }
+
+  // ---- Bon君：画面に見えるのは1体まで。前の1体が見えなくなるまで、次を出さない ----
+  const bons = [...document.querySelectorAll('.hero .bon')];
+  const spots = [...document.querySelectorAll('.bon-spot')];
+  if ('IntersectionObserver' in window) {
+    const inView = new Set();
+    let shown = null;
+    const letter = document.querySelector('.is-letter');
+    // 画面の端に炎だけ見えた段階では走り出さない。
+    let readyToRun = false;
+    function deliver() {
+      if (shown !== letter || !readyToRun || letter.classList.contains('has-run')) return;
+      if (reduced.matches) letter.classList.add('has-run');
+      else letter.classList.add('delivering');
+    }
+    function finish() {
+      letter.classList.add('has-run');
+      letter.classList.remove('delivering');
+    }
+    letter.addEventListener('animationend', (event) => {
+      if (event.animationName === 'bon-deliver') finish();
+    });
+    reduced.addEventListener('change', () => {
+      if (reduced.matches && letter.classList.contains('delivering')) finish();
+    });
+    const watch = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => inView[entry.isIntersecting ? 'add' : 'delete'](entry.target));
+      const deliveryEntry = entries.find((entry) => entry.target === letter);
+      if (deliveryEntry) readyToRun = deliveryEntry.intersectionRatio >= .9;
+      const first = bons.find((el) => inView.has(el)); // 名前からのぞく1体は、いつも出ている
+      if (first) shown = first;
+      else if (!inView.has(shown)) shown = spots.find((el) => inView.has(el)) || null;
+      spots.forEach((el) => el.classList.toggle('is-on', el === shown));
+      deliver();
+    }, { threshold: [0, .9] });
+    [...bons, ...spots].forEach((el) => watch.observe(el));
   }
 
   // ---- 過去と現在：つまみで見比べる ----
