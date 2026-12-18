@@ -153,6 +153,279 @@
     marks.forEach((el) => el.classList.add('is-drawn'));
   }
 
+  // ---- 連絡先のBon君：封筒を持って歩き、のぞいた子につまずいて、封筒が舞い落ちる。一度だけ ----
+  function bonTrip(lane) {
+    const lerp=(a,b,t)=>a+(b-a)*t
+    function clearFall(){
+      $('mail').firstElementChild.setAttribute('stroke-width',2.5)
+      $('ankles').removeAttribute('d')
+      $('trunk').removeAttribute('transform')
+      $('contour').setAttribute('d','M24 111a36 26.5 0 1 0 72 0a36 26.5 0 1 0 -72 0')
+      for (const id of ['rear','front']) $(id).removeAttribute('transform')
+      for (const id of ['blink','thud','oh','gasp']) $(id).style.opacity='0'
+      $('eyeL').style.opacity=1
+      $('blink').removeAttribute('transform')
+      $('smile').style.opacity=1
+    }
+    // 胸の前面だけに描く。封筒と手は模様より手前に重ねる。
+    function showChest(depth,tip=0) {
+      const side=Math.sqrt(Math.max(0,1-depth*depth))
+      const visible=depth>.32 && tip<1
+      $('chestMark').style.visibility=visible?'visible':'hidden'
+      if (!visible) return
+      const width=depth*smooth((depth-.32)/.21)
+      trans('chestMark','translate('+(60+27*side)+' '+(112+tip*24)+') scale('+width+' '+(1-tip)+')')
+      $('chestMark').style.opacity=smooth((depth-.32)/.19)*(1-smooth((tip-.78)/.22))
+    }
+    function trip(ms){
+      const hit=478, release=188, impact=ms-hit
+      const lean=clamp((ms-108)/(hit-108)), fall=lean*lean
+      const bump=Math.sin(pi*clamp(impact/178))
+      const stop=1-(1-clamp(impact/226))**2
+      const catchToe=smooth(ms/90), flinch=smooth((ms-56)/136)
+      const gasp=smooth((ms-18)/56)*(1-smooth((ms-428)/84))
+      const angle=81*fall-6*bump
+      const bx=60+44*(.56*lean+.44*fall)+11*stop+3*catchToe*(1-lean)
+      const by=111-4*Math.sin(pi*lean)+3*fall-3*bump+2*catchToe-2*flinch
+      const px=bx+40*Math.sin(angle*rad)-3*gasp
+      const tuck=smooth((impact-110)/215)
+      const py=by-40*Math.cos(angle*rad)+2.6*fall-4*bump-3*gasp
+      trans('torso','translate('+bx+' '+by+') rotate('+angle+') translate(-60 -111)')
+      const unrotate='translate(60 111) rotate('+(-angle)+') translate('+(-bx)+' '+(-by)+')'
+      trans('front',unrotate);trans('rear',unrotate)
+      // 転ぶ直前の驚き、着地、顔を伏せたままの静止。
+      const tilt=1.5+6*catchToe-16*flinch+flinch*8*smooth((ms-312)/110)+34*fall-5*bump+34*tuck
+      trans('head',unrotate+' translate('+px+' '+py+') rotate('+tilt+') translate(-60 -71)')
+      const wave=clamp(impact/460)
+      trans('fire','translate(5 1) rotate('+(-12-26*fall+15*bump-14*tuck+13*Math.sin(3*pi*wave)*(1-wave))+' 54 41)')
+      const wince=smooth((impact+95)/40)
+      $('gasp').style.opacity=gasp
+      $('smile').style.opacity=1-Math.max(gasp,wince)
+      $('snout').style.opacity=1-wince
+      $('eyeL').style.opacity=1-wince
+      $('eyeR').style.opacity=1-wince
+      $('blink').style.opacity=wince
+      // 伏せたときも両目が腕の上に見える位置に。着地の表情を保つ。
+      const settle=smooth((impact-32)/290)
+      trans('blink','translate('+(76-5*settle)+' '+(68-1.5*settle)+') rotate('+(-48*settle)+') translate(-76 -68)')
+      // 先に上体が前に倒れ、足先が遅れて着地。
+
+      // 背中とおなかを横から見た輪郭。着地の前後は頭とは別に腰がついてくる。
+      const sideView=smooth((ms-150)/308)
+      const rest=smooth((impact-110)/280)
+      const plant=smooth((ms-350)/128)
+      const hipX=bx-60, hipY=by-111
+      const baseY=lerp(137.5+hipY,150,plant)
+      const arch=lerp(84.5+hipY,96+6*Math.sin(pi*clamp((impact+35)/122))-3*bump+1*rest,sideView)
+      const rear=lerp(24,22,sideView)
+      const front=96+11*sideView
+      const low=baseY-hipY, high=arch-hipY
+      const mid=(high+low)/2, half=(low-high)/2
+      const dx=60-rear, dy=front-60
+      const k=.55228475
+      const bend=sideView
+      const sag=mid+4*bend
+      trans('trunk',unrotate+' translate('+hipX+' '+hipY+')')
+      $('contour').setAttribute('d',[
+        'M',rear,sag,
+        'C',rear,mid-half*k,60-(k+.05*bend)*dx,high,60,high,
+        'C',60+dy*k,high,front,mid-half*k,front,mid,
+        'C',front,mid+half*k,60+dy*(k+.46*bend),low,60,low,
+        'C',60-(k+.20*bend)*dx,low,rear,sag+half*(k-.08*bend),rear,sag,'Z'
+      ].join(' '))
+      showChest(.602,smooth((ms-152)/141))
+      const kick=smooth((ms-67)/(hit-67))
+      const trap=smooth((ms-128)/(hit-128))
+      const trail=lerp(42+24*fall,hipX+21,kick)
+      const back=lerp(78,hipX+20,trap)
+      sole('left',trail,lerp(40*Math.sin(pi*.72*lean),32+5*bump-14*rest,kick),-kick*(54+12*bump-30*rest))
+      sole('right',back,trap*(9+3*bump-5*rest),-trap*(25-16*rest))
+
+      // 短い後ろ足を腰に沿わせたまま、つま先だけ遅れて着地させる。
+      const lY=142-lerp(40*Math.sin(pi*.72*lean),32+5*bump-14*rest,kick)
+      const rY=142-trap*(9+3*bump-5*rest)
+      $('ankles').setAttribute('d','M'+trail+' '+lY+' Q'+(trail+5)+' '+(lY+4)+' '+(bx-18)+' '+(mid+hipY)+' M'+back+' '+rY+' L'+(bx-12*trap)+' '+(mid+hipY+3))
+
+      // 抱えていた封筒を放り上げ、頂点を過ぎると左右に揺らしながら降ろす。
+      const air=ms-release
+      const carry=clamp(ms/release)
+      const up=clamp(air/408), down=clamp((air-408)/2050)
+      const toss=clamp((carry-.22)/.78)
+      const startX=90.35+5*carry+37*toss*toss
+      const startY=111.8+4*Math.sin(pi*carry)-30*toss*toss
+      const apexX=lerp(219,253,clamp((landing-344)/104))
+      const apexY=-2, travel=landing-apexX
+      const swing=down*4.4*pi
+      const drift=travel*(1-(1-down)**1.34)
+      const sail= Math.sin(pi*down)**.72
+      const flutter=sail*Math.sin(swing)
+      const x=startX+(apexX-132.35)*up*(1.52-.52*up)+drift+31*flutter
+      const sink=down-.06*(1-Math.exp(-down/.06))*(1-down)
+      // 右角が先に触れ、紙の反対側が遅れて静かに下りる。
+      const flatten=smooth((down-.76)/.24)
+      const lay=clamp((air-2458)/175)
+      const closing=(1-lay)**2
+      const sway=lerp(-3.2,-21,toss)-12*Math.sin(up*pi)+31*smooth(up)-10*smooth(down/.32)+25*Math.cos(swing)*sail
+      const tiltMail=lerp(sway,7*closing,flatten)
+      const sheet=1-.52*sail*(.5+.5*Math.sin(swing+.4))-.22*Math.sin(pi*up)**2
+      const pitch=lerp(sheet,.145+.055*closing,flatten)
+      const plane=.777+.223*smooth(up)-.13*sail*Math.cos(swing)**2
+      const skew=-.21*flatten
+      const theta=tiltMail*rad
+      const ax=plane*Math.cos(theta), ay=plane*Math.sin(theta)
+      const bxPaper=skew*Math.cos(theta)-pitch*Math.sin(theta)
+      const byPaper=skew*Math.sin(theta)+pitch*Math.cos(theta)
+      const height=27.5*Math.abs(ay)+11.5*Math.abs(byPaper)+3.5*Math.hypot(ay,byPaper)
+      const stroke=2.5-1.12*flatten
+      $('mail').firstElementChild.setAttribute('stroke-width',stroke)
+      const contact=150-height-.5*stroke*128/bon.getBoundingClientRect().width
+      const freeY=startY+(apexY-81.8)*up*(2-up)+(134.5-apexY)*sink-4.5*Math.sin(2*swing)*sail
+      const y=lerp(freeY,contact-(1-down)*142,flatten)
+      trans('mail','matrix('+[ax,ay,bxPaper,byPaper,x,y].join(' ')+')')
+      // 手の放す位置を封筒に合わせ、両手で体を受け止める。
+      const open=smooth(air/224)
+      for(const [arm,hand,dir] of [['arms','handL',-1],['farArm','handR',1]]){
+        const sx=bx+dir*14.4*(1-fall)+11*fall, sy=by-9+fall*(dir<0?19:12)
+        const reach=dir<0?26:39
+        const wristX=startX-4+dir*22.2*Math.cos(tiltMail*rad)+10*smooth(air/105)
+        const wristY=startY+dir*22.2*Math.sin(tiltMail*rad)-3*dir-16*Math.sin(pi*clamp(air/175))
+        const hx=lerp(wristX,px+reach,open)
+        const hy=lerp(wristY,141.2-4*bump,open)
+        const elbowX=sx+5+20*smooth(ms/release)
+        const elbowY=lerp(125-14*toss,141,open)
+        $(arm).setAttribute('d','M'+sx+' '+sy+' Q'+elbowX+' '+elbowY+' '+hx+' '+hy)
+        trans(hand,'translate('+hx+' '+hy+') rotate('+lerp(tiltMail,0,open)+') scale('+(1-dir*.13)+' 1)')
+      }
+      $('thud').style.opacity=smooth((impact+10)/32)*(1-smooth((impact-63)/125))
+      trans('thud','translate('+(px+62)+' '+(126-10*clamp(impact/170))+') scale('+(.52+.55*clamp(impact/78))+')')
+      $('oh').style.opacity=smooth((ms-12)/54)*(1-smooth((ms-166)/108))
+      trans('oh','translate('+(px+32)+' '+(py-29)+') scale('+(.63+.5*gasp)+')')
+    }
+    const $ = (id) => document.getElementById(id)
+    const bon = lane.querySelector('.postman')
+    const pi=Math.PI, rad=pi/180, clamp=x=>Math.min(1,Math.max(0,x))
+    const smooth=x=>clamp(x)**2*(3-2*clamp(x))
+    const trans=(name,transform)=>$(name).setAttribute('transform',transform)
+    let landing, steps, stride, distance, beat = 380, clock = 0, last = 0, frame = 0
+    function measure(){
+      const unit=bon.getBoundingClientRect().width/128
+      const span=lane.getBoundingClientRect().width/unit
+      landing=Math.max(344,Math.min(448,span*.32))
+      distance=span-landing-36
+      $("trip-point").style.transform="translateX("+(distance*unit)+"px)"
+      steps=2*Math.max(2,Math.round(distance/89))
+      stride=(distance-36)/(steps-1)
+    }
+    function sole(node,x,lift,angle){
+      const cx=Number($(node).getAttribute("cx"))
+      trans(node,'translate('+x+' '+(142-lift)+') rotate('+angle+') translate('+(-cx)+' -142)')
+    }
+    // 境目の下から顔を出し、足先に気づくと引っ込む。
+    function peek(ms) {
+      const start=Math.max(-1680,-steps*380-210)
+      const rise=smooth((ms-start)/250)
+      const over=Math.sin(Math.PI*clamp((ms-start-120)/240))
+      const scare=smooth((ms+340)/110)
+      const hide=.21*smooth((ms+207)/91)+.79*smooth((ms+106)/263)
+      const pop=3.8*over+2.8*scare
+      const x=107-2*rise-5.6*hide
+      const y=150+42*(1-rise)-pop+47*hide
+      trans('pipsqueak','translate('+x+' '+y+')')
+      trans('littleHead','rotate('+(-7*rise+11*scare-12*hide)+' 0 -3)')
+      trans('paws','translate('+x+' '+(150+8*(1-smooth((ms-start+36)/148))+9*smooth((ms+172)/119))+')')
+      const glance=smooth((ms-start-72)/440)
+      trans('pupils','translate('+(-1.7+.8*glance)+' '+(-.8-1.45*glance)+')')
+      const blink=smooth((ms-start-433)/44)*(1-smooth((ms-start-492)/49))
+      const shut=smooth((ms+174)/41)
+      trans('tinyEyes','translate(0 -11) scale(1 '+(1+.13*scare-.9*blink)+') translate(0 11)')
+      $('tinyEyes').style.opacity=1-shut
+      $('squint').style.opacity=shut
+      $('tinyAlert').style.opacity=scare*(1-smooth((ms+146)/114))
+    }
+    function pose(time){
+      clearFall()
+      peek((time-360-beat*steps)*380/beat)
+      let phase=clamp((time-360)/(beat*steps))*steps
+      const i=Math.min(steps-1,Math.floor(phase)), t=phase-i, side=i%2?-1:1
+      const pin=78+i*stride, from=i===0?36:stride,to=i===steps-1?36:stride
+      const swing=smooth((t-.085)/.81)
+      const lift=Math.sin(pi*clamp((t-.065)/.85))**2
+      const x=pin-60+((to+from)*(.43*t+.57*smooth(t))-from)/2
+      const pivot=pin-x
+      const free=pivot-from+(from+to)*swing
+      const offset=(bon.getBoundingClientRect().width/128)*x
+      bon.style.transform='translateX('+offset+'px)'
+      sole(i%2?'left':'right',pivot,0,0)
+      sole(i%2?'right':'left',free,15*lift,17*Math.sin(2*pi*swing))
+      // 片足に体重を移す。着地前に上半身が少し沈む。
+      const roll=side*4.7*lift
+      const rise=3.1*lift-2.15*Math.sin(pi*clamp((t-.79)/.21))**2
+      trans('torso','translate('+pivot+' '+(150-rise)+') rotate('+roll+') translate('+(-pivot)+' -150)')
+      // 画面右が進行方向。角度は右向きを基準に、手前を負、奥を正とする。
+      const start=smooth(time/360),end=0
+      const walking=start*(1-end)
+      const turn=delay=>Math.tanh(1.15*Math.cos(pi*(phase-delay)))/Math.tanh(1.15)
+      const chest=(-40+(29-26*turn(0))*walking)*rad
+      const face=(-48+(34-32*turn(.068))*walking)*rad
+      const depth=-Math.sin(chest)
+      const towards=-Math.sin(face)
+      const lead=Math.cos(chest)
+      showChest(depth)
+      trans('head','rotate('+(-.42*roll + 2.5*depth)+' 60 91)')
+      // 横顔になると奥の目が頭の向こうへ回り、手前の目だけが見える。
+      const nearX=60+35*Math.cos(face-.71)
+      trans('eyeL','translate('+nearX+' '+(65.5+2.6*towards)+') scale('+(.62+.46*towards)+' '+(.87+.14*towards)+')')
+      const farAngle=face+.51
+      const farWidth=Math.max(0,-Math.sin(farAngle))
+      trans('eyeR','translate('+(60+36*Math.cos(farAngle)-6*farWidth)+' '+(65.5+1.8*towards)+') scale('+(.02+1.55*farWidth)+' .70)')
+      $('eyeR').style.opacity=smooth(farWidth/.046)
+      const muzzle=Math.max(0,Math.sin(.21-face))
+      trans('snout','translate('+(60+37.8*Math.cos(face-.06))+' '+(76+2.3*towards)+') scale('+muzzle+' .91)')
+      $('snout').style.opacity=smooth(muzzle/.24)
+      trans('fire','translate('+(8*Math.cos(face))+' '+(2*towards)+') rotate('+(-.85*roll-8*walking-5*turn(.24)*walking)+' 54 41)')
+      // 両手は封筒を抱えたまま。紙の厚みを残し、裏側からは封を隠す。
+      const paper=chest-.23
+      const paperDepth=-Math.sin(paper)
+      const middle=60+38*lead, y=110-1.5*lift+3*depth
+      const tilt=-roll*.46-8+8*depth
+      const width=Math.hypot(paperDepth,.16)
+      trans('mail','translate('+middle+' '+y+') rotate('+tilt+') scale('+width+' 1)')
+      $('seal').style.opacity=smooth(paperDepth/.105)
+      for(const [name,dir] of [['handL',-1],['handR',1]]){
+        const dx=dir*29*paperDepth
+        const hx=middle+dx-4, hy=y+dx*Math.sin(tilt*rad)-dir*3.8*lead
+        const shoulder=60+dir*24*depth
+        const elbow=shoulder+7
+        $(dir<0?'arms':'farArm').setAttribute('d','M'+shoulder+' 102 Q'+elbow+' 125 '+hx+' '+hy)
+        const size=1-dir*.16*lead
+        trans(name,'translate('+hx+' '+hy+') rotate('+tilt+') scale('+size+')')
+      }
+      const elapsed=time-360-beat*steps
+      if(elapsed>=0) trip(elapsed*380/beat)
+    }
+    function duration(){return 360+beat*(steps+3220/380)}
+    function duration() { return 360 + beat * (steps + 3220 / 380) }
+    const visible = () => bon.getBoundingClientRect().width > 0
+    function tick(now) {
+      clock = Math.min(duration(), clock + (last ? Math.min(65, now - last) : 0))
+      last = now
+      pose(clock)
+      if (clock < duration()) frame = requestAnimationFrame(tick)
+    }
+    // 画面幅が変わったら、同じ進み具合のまま歩幅を測り直す
+    function still() {
+      if (!visible()) return
+      const progress = steps ? clock / duration() : 0
+      measure(); clock = progress * duration(); pose(clock)
+    }
+    window.addEventListener('resize', still)
+    still()
+    return {
+      run() { if (!visible()) return; cancelAnimationFrame(frame); measure(); clock = 0; last = 0; frame = requestAnimationFrame(tick) },
+      finish() { cancelAnimationFrame(frame); if (!visible()) return; measure(); clock = duration(); pose(clock) },
+    }
+  }
+
   // ---- Bon君：画面に見えるのは1体まで。前の1体が見えなくなるまで、次を出さない ----
   const bons = [...document.querySelectorAll('.hero .bon')];
   const spots = [...document.querySelectorAll('.bon-spot')];
@@ -160,23 +433,15 @@
     const inView = new Set();
     let shown = null;
     const letter = document.querySelector('.is-letter');
+    const trip = letter && bonTrip(letter);
     // 画面の端に炎だけ見えた段階では走り出さない。
-    let readyToRun = false;
+    let readyToRun = false, ran = false;
     function deliver() {
-      if (shown !== letter || !readyToRun || letter.classList.contains('has-run')) return;
-      if (reduced.matches) letter.classList.add('has-run');
-      else letter.classList.add('delivering');
+      if (!trip || shown !== letter || !readyToRun || ran) return;
+      ran = true;
+      if (!reduced.matches) trip.run(); // 動きを減らす設定では、封筒を持って立つ1枚のまま
     }
-    function finish() {
-      letter.classList.add('has-run');
-      letter.classList.remove('delivering');
-    }
-    letter.addEventListener('animationend', (event) => {
-      if (event.animationName === 'bon-deliver') finish();
-    });
-    reduced.addEventListener('change', () => {
-      if (reduced.matches && letter.classList.contains('delivering')) finish();
-    });
+    reduced.addEventListener('change', () => { if (reduced.matches && ran) trip.finish(); });
     const watch = new IntersectionObserver((entries) => {
       entries.forEach((entry) => inView[entry.isIntersecting ? 'add' : 'delete'](entry.target));
       const deliveryEntry = entries.find((entry) => entry.target === letter);

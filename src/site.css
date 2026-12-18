@@ -282,47 +282,8 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
     top: 0; left: var(--gutter); right: var(--gutter);
     pointer-events: none;
   }
-  .postman {
-    display: block;
-    width: var(--runner);
-    overflow: visible;
-    transform: translateX(calc(100cqw - 2 * var(--gutter) - 100%));
-  }
-  .parcel { transform: translate(-5px, 0) rotate(-5deg); transform-origin: 76px 111px; }
-}
-/* 封筒を届ける。移動は一度だけ。歩幅に合わせて足、体、炎を別々に動かす */
-@media (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
-  .is-letter:not(.has-run) .postman { transform: none; }
-  .is-letter.delivering .postman { animation: bon-deliver 4.32s linear both; }
-  .delivering .stride { animation: bon-stride 360ms linear infinite; }
-  .front-leg { transform-origin: 42px 123px; }
-  .back-leg { transform-origin: 76px 123px; }
-  .delivering .back-leg { animation-delay: -180ms; }
-  .delivering .delivery { transform-origin: 57px 119px; animation: bon-hop 180ms ease-in-out infinite; }
-  .delivering .wisp { transform-origin: 53px 48px; animation: bon-trail 360ms ease-in-out infinite; }
-  .delivering .parcel { animation: bon-parcel 360ms ease-in-out infinite; }
-}
-@keyframes bon-deliver {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(100cqw - 2 * var(--gutter) - 100%)); }
-}
-@keyframes bon-stride {
-  0%, 100% { transform: translateX(11px) rotate(-52deg); }
-  25% { transform: translateX(0) rotate(0); }
-  50% { transform: translateX(-11px) rotate(60deg); }
-  75% { transform: translateY(-10px) rotate(20deg); }
-}
-@keyframes bon-hop {
-  0%, 100% { transform: translateY(-7px) rotate(7deg); }
-  50% { transform: translateY(0) rotate(4deg); }
-}
-@keyframes bon-trail {
-  0%, 100% { transform: rotate(-38deg); }
-  50% { transform: rotate(-19deg); }
-}
-@keyframes bon-parcel {
-  0%, 100% { transform: translate(-5px, -1px) rotate(-9deg); }
-  50% { transform: translate(-5px, 2px) rotate(-2deg); }
+  /* 歩く、のぞかれてつまずく、封筒が舞い落ちる。動きは site.js で一度だけ */
+  .postman { display: block; width: var(--runner); overflow: visible; }
 }
 @media (min-width: 1101px) and (prefers-reduced-motion: no-preference) {
   .bon-spot:hover img { animation: bon-hello 340ms ease-out; }
