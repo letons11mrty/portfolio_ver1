@@ -1,0 +1,9 @@
+@import url('fonts/zen-kaku-gothic-new/japanese-400.css');
+@import url('fonts/zen-kaku-gothic-new/japanese-700.css');
+@import url('fonts/dela-gothic-one/japanese-400.css');
+@import url('fonts/yomogi/japanese-400.css');
+:root { --ink: #050505; --blue: #1000ff; --paper: #fff; --font: 'Zen Kaku Gothic New', sans-serif; --dela: 'Dela Gothic One', sans-serif; --hand: 'Yomogi', sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--paper); letter-spacing: .04em; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: none; }

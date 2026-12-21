@@ -221,6 +221,10 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
    画面に見えるのは、いつも1体まで（site.js が、前の1体が見えなくなるまで次を出さない） */
 .bon-name { grid-column: 1 / 7; grid-row: 1; align-self: start; display: flex; align-items: center; gap: 9px; height: calc(var(--l) * 1.5); font-weight: 500; font-variation-settings: var(--mix-500); font-size: var(--m); line-height: 1.4; white-space: nowrap; }
 .bon-name svg { flex: none; width: 16px; height: 24px; }
+/* 誕生の絵コンテのページへ。指すと下線 */
+.bon-name a { display: inline-flex; align-items: center; gap: inherit; min-height: 44px; }
+.bon-name a span { text-decoration: underline transparent; text-decoration-thickness: 1px; text-underline-offset: 5px; transition: text-decoration-color 300ms; }
+.bon-name a:is(:hover, :focus-visible) span { text-decoration-color: currentColor; }
 /* 名前の文字は下から現れるので、切るのは下だけにして、上からのぞけるようにする */
 .hero .ln { position: relative; overflow: visible; clip-path: inset(-1em -.5em 0 -.1em); }
 /* I と K の上のふちに手をかける。位置も大きさも文字の大きさ（em）から決まるので、画面の幅が変わってもずれない
@@ -582,26 +586,21 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
 .rights { grid-column: 9 / 13; font-size: 12px; line-height: 1.85; color: var(--fg-3); }
 .tools { grid-row: 1 / 4; }
 
-/* 罫線ではさんだ1行のリンク。指すと作品の色が下から満ちる */
+/* 面のボタン。黒い面（主）と、白に黒い枠（副）の2種類。指すと作品の色になる */
 .btn {
-  position: relative; overflow: hidden; isolation: isolate;
-  display: flex; justify-content: space-between; align-items: center; gap: 12px;
-  width: 100%; min-height: 56px; padding: 12px 0; border: 0; border-top: 1px solid var(--fg); border-bottom: 1px solid var(--fg);
-  background: none; color: var(--fg);
-  font-size: 16px; line-height: 1.5; letter-spacing: .03em; text-align: left;
+  display: flex; justify-content: center; align-items: center;
+  width: 100%; min-height: 56px; padding: 12px 18px; border: 0;
+  background: var(--fg); color: var(--bg); box-shadow: inset 0 0 0 1px var(--fg);
+  font-size: 16px; line-height: 1.5; letter-spacing: .04em; text-align: center;
   cursor: pointer;
-  transition: color 300ms, padding 500ms var(--ease);
+  transition: background 300ms, color 300ms, box-shadow 300ms;
 }
-.btn + .btn { margin-top: -1px; }
-.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--tint); transform: translateY(101%); transition: transform 500ms var(--ease); }
-.btn:is(:hover, :focus-visible) { color: var(--on); padding: 12px 14px; }
-.btn:is(:hover, :focus-visible)::before { transform: none; }
-.btn span { flex: none; transition: transform 400ms var(--spring); }
-.btn:hover span { transform: translate(2px, -2px); }
+.btn.is-ghost { background: var(--bg); color: var(--fg); }
+.btn + .btn { margin-top: 10px; }
+.btn:is(:hover, :focus-visible) { background: var(--tint); color: var(--on); box-shadow: inset 0 0 0 1px var(--tint); }
+.btn.is-ghost:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 1px var(--fg); }
+.btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
 .btn[hidden] { display: none; }
-
-/* 外へ開くリンクの矢印。文字だと書体によって斜線に見えるので、図形で描く */
-.ne { display: inline-block; width: .72em; height: .72em; background: currentColor; -webkit-mask: var(--ne) center / contain no-repeat; mask: var(--ne) center / contain no-repeat; --ne: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M1.5 10.5 10 2M3 1.8h7.2V9' fill='none' stroke='%23000' stroke-width='1.4'/%3E%3C/svg%3E"); }
 
 /* 操作デモ：押すまで読み込まない */
 .demo { position: relative; display: block; width: 100%; padding: 0; border: 0; background: #000; color: #fff; overflow: hidden; cursor: pointer; text-align: left; }
@@ -647,10 +646,9 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
 .copy:hover { color: #ffc629; }
 .social { grid-column: 7 / -1; grid-row: 3; display: flex; flex-wrap: wrap; gap: 0 28px; align-self: end; justify-self: end; margin-bottom: 0; font-weight: 400; font-size: 15px; letter-spacing: 0; }
 .contact .mail-row { grid-row: 3; }
-.social a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; transition: color 300ms; }
-.social a span { transition: transform 400ms var(--spring); }
-.social a:hover { color: #ffc629; }
-.social a:hover span { transform: translate(2px, -2px); }
+.social { gap: 10px; }
+.social a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; box-shadow: inset 0 0 0 1px var(--fg); transition: background 300ms, color 300ms, box-shadow 300ms; }
+.social a:is(:hover, :focus-visible) { background: #ffc629; color: #000; box-shadow: inset 0 0 0 1px #ffc629; }
 .foot { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; margin-top: clamp(40px, 8svh, 96px); font-size: var(--s); line-height: 1.6; letter-spacing: .03em; color: var(--fg-3); }
 .foot a:hover { color: var(--fg); }
 .toast {
@@ -675,15 +673,41 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
 .viewer figcaption { margin-top: 14px; font-size: 13px; color: #d6d6d6; }
 .viewer-close { position: fixed; top: 10px; right: var(--gutter); z-index: 1; min-height: 44px; padding: 6px 16px; border: 0; background: #fff; color: #000; cursor: pointer; font-weight: 500; font-size: 14px; }
 
-/* Hacolio デモ招待（ダイアログをこのページの配色に） */
-.demo-invite-dialog { --paper: #fff; --ink: #000; --line: #c9c9c9; --muted: #5e5e5e; --accent: #8a5a00; border-radius: 0; font-family: var(--font-jp); }
-.demo-invite-dialog .eyebrow { display: block; font-size: 13px; line-height: 1.4; letter-spacing: .02em; }
-.demo-invite-dialog h2 { margin: 6px 0 16px; line-height: 1.45; letter-spacing: -.02em; }
+/* Hacolio デモ招待：作品ページと同じ白・黒・細い線で。条件は表にまとめ、注意書きは下に小さく */
+.demo-invite-dialog { --paper: #fff; --ink: #000; --line: #d0d0d0; --muted: #5e5e5e; --accent: #000; width: min(500px, calc(100vw - 32px)); padding: 40px 40px 30px; border: 0; border-radius: 0; box-shadow: 0 30px 90px #0003; font-family: var(--font-jp); }
+.demo-invite-dialog::backdrop { background: #0006; backdrop-filter: blur(2px); }
+.demo-invite-dialog .eyebrow { display: block; font-size: 12px; line-height: 1.4; letter-spacing: .14em; color: var(--muted); }
+.demo-invite-dialog h2 { margin: 8px 0 12px; font-size: 26px; line-height: 1.45; letter-spacing: -.02em; }
 .demo-invite-dialog p:not(.eyebrow) { font-size: 14px; line-height: 1.85; }
-.demo-invite-dialog label { font-size: 14px; }
-.demo-invite-dialog .demo-invite-privacy { font-size: 13px; }
-.demo-invite-dialog .demo-invite-submit { border-radius: 0; background: #000; color: #fff; letter-spacing: .03em; }
-.demo-invite-dialog .demo-invite-form input { border-radius: 0; }
+.demo-invite-facts { margin: 22px 0 0; border-top: 1px solid var(--ink); }
+.demo-invite-facts div { display: grid; grid-template-columns: 7.5em 1fr; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+.demo-invite-facts dt { color: var(--muted); font-size: 13px; }
+.demo-invite-facts dd { margin: 0; } .demo-invite-facts small { display: block; color: var(--muted); font-size: 12px; }
+.demo-invite-dialog .demo-invite-form { gap: 10px; margin-top: 28px; }
+.demo-invite-dialog label { font-size: 13px; letter-spacing: .03em; }
+.demo-invite-dialog .demo-invite-form input { min-height: 52px; padding: 12px 14px; border: 1px solid var(--ink); border-radius: 0; background: #fff; }
+.demo-invite-dialog .demo-invite-form input::placeholder { color: #a3a3a3; }
+.demo-invite-dialog .demo-invite-challenge[hidden] { display: none; } /* 確認操作は幅を測って描くので、空でも隠さない */
+.demo-invite-dialog .demo-invite-submit { min-height: 54px; border-radius: 0; background: #000; color: #fff; font-size: 15px; letter-spacing: .04em; transition: background 300ms, color 300ms; }
+.demo-invite-dialog .demo-invite-submit:not(:disabled):hover { background: #ffc629; color: #000; }
+.demo-invite-dialog .demo-invite-submit:disabled { opacity: 1; background: #e6e6e6; color: #8a8a8a; }
+.demo-invite-dialog :is(input, button, a):focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+.demo-invite-dialog .demo-invite-form input:focus-visible { outline: 0; box-shadow: inset 0 0 0 1px #000; } /* 枠を内側に1本足して、2本線に見せない */
+.demo-invite-dialog .demo-invite-status { margin: 16px 0 0; padding: 12px 14px; background: #f3f3f3; border-left: 3px solid #000; color: #000; font-size: 13px; }
+.demo-invite-notes { margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line); }
+.demo-invite-dialog .demo-invite-notes p { margin: 0; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.demo-invite-dialog .demo-invite-notes p + p { margin-top: 6px; }
+.demo-invite-dialog .demo-invite-network-note a { color: #000; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* スマホでは、画面の下からのぼるシートにする */
+@media (max-width: 600px) {
+  .demo-invite-dialog { width: 100%; max-width: none; max-height: 92svh; margin: auto 0 0; padding: 30px 22px calc(22px + env(safe-area-inset-bottom)); }
+  .demo-invite-dialog h2 { font-size: 23px; }
+  .demo-invite-facts div { grid-template-columns: 7em 1fr; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .demo-invite-dialog[open] { animation: invite-up 420ms var(--ease) both; }
+}
+@keyframes invite-up { from { transform: translateY(40px); opacity: 0; } }
 
 /* ---------- スクロールで現れる ---------- */
 .js .rv { opacity: 0; transform: translateY(32px); transition: opacity 900ms ease, transform var(--slow) var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
@@ -846,5 +870,5 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
 
   .contact { padding-top: 72px; }
   .copy { margin-top: 12px; }
-  .social { grid-column: 1 / -1; grid-row: 4; justify-self: start; margin-top: 6px; gap: 0 22px; }
+  .social { grid-column: 1 / -1; grid-row: 4; justify-self: start; margin-top: 6px; gap: 10px; }
 }
