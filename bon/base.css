@@ -1,7 +1,8 @@
-@import url('fonts/zen-kaku-gothic-new/japanese-400.css');
-@import url('fonts/zen-kaku-gothic-new/japanese-700.css');
-@import url('fonts/dela-gothic-one/japanese-400.css');
-@import url('fonts/yomogi/japanese-400.css');
+/* 書体は、このページで使う文字だけに絞ったもの（bonassets.py で作る） */
+@font-face { font-family: 'Zen Kaku Gothic New'; font-weight: 400; font-display: swap; src: url('./lite/zen-kaku-gothic-new-400.woff2') format('woff2'); }
+@font-face { font-family: 'Zen Kaku Gothic New'; font-weight: 700; font-display: swap; src: url('./lite/zen-kaku-gothic-new-700.woff2') format('woff2'); }
+@font-face { font-family: 'Dela Gothic One'; font-weight: 400; font-display: swap; src: url('./lite/dela-gothic-one-400.woff2') format('woff2'); }
+@font-face { font-family: 'Yomogi'; font-weight: 400; font-display: swap; src: url('./lite/yomogi-400.woff2') format('woff2'); }
 :root { --ink: #050505; --blue: #1000ff; --paper: #fff; --font: 'Zen Kaku Gothic New', sans-serif; --dela: 'Dela Gothic One', sans-serif; --hand: 'Yomogi', sans-serif; }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; }
