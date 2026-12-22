@@ -64,7 +64,9 @@ body.night .shade { opacity: 1; }
 
 /* Bonくん */
 .bon, .b2, .sh { will-change: transform; }
-.bon { position: absolute; left: 0; top: 0; translate: -50% -100%; cursor: grab; touch-action: none; user-select: none; -webkit-user-drag: none; }
+/* 長押ししても、文字の選択やコピーのメニューを出さない（遊ぶところだけ。iPhoneは -webkit- がいる） */
+.room, .game, .an, body.playing { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.bon { position: absolute; left: 0; top: 0; translate: -50% -100%; cursor: grab; touch-action: none; -webkit-user-drag: none; }
 .bon.drag { cursor: grabbing; }
 .b2 { transform-origin: 50% 100%; }
 .b2 img { display: block; pointer-events: none; -webkit-user-drag: none; }
@@ -310,7 +312,7 @@ body.under .nav button.menu { background: #f3f1ea; color: #0b0b0c; }
 }
 
 /* ===== ぐるぐるの中（ミニゲーム） ===== */
-.game { position: fixed; inset: 0; z-index: 60; background: #f3f1ea; color: #0b0b0c; touch-action: none; user-select: none; }
+.game { position: fixed; inset: 0; z-index: 60; background: #f3f1ea; color: #0b0b0c; touch-action: none; }
 .game[hidden] { display: none; }
 .game.in { animation: gin .5s ease-out; }
 @keyframes gin { from { clip-path: circle(0 at 50% 60%); } to { clip-path: circle(150% at 50% 60%); } }
@@ -730,7 +732,7 @@ if (!reduced) {
 const hourQ = q.has('h') ? +q.get('h') : null;
 function tickClock() { const d = new Date(); const h = hourQ ?? d.getHours(), m = hourQ != null ? 10 : d.getMinutes(); $('#hh').setAttribute('transform', `rotate(${(h % 12) * 30 + m / 2} 170 170)`); $('#mh').setAttribute('transform', `rotate(${m * 6} 170 170)`); }
 tickClock(); setInterval(tickClock, 15000);
-{ const h = hourQ ?? new Date().getHours(); if (q.get('night') === '1' || (q.get('night') !== '0' && (h >= 20 || h < 6))) document.body.classList.add('night'); }
+if (q.get('night') === '1') document.body.classList.add('night');   // 最初はいつも電気がついている。消すのは、天井の電気を押したとき
 
 // ---- 絵 ----
 const K = .6, NAT = { '01': [228, 320], '02': [322, 320], '07': [244, 320], 11: [368, 320], 12: [290, 320], 15: [266, 320], 17: [184, 320], 18: [284, 320], 19: [236, 320], 22: [190, 320], 25: [262, 320], 26: [268, 320], 27: [318, 320], 28: [338, 320], 29: [370, 228], 32: [240, 320], jump: [479, 640] };
@@ -890,6 +892,10 @@ const glow = $('#glow');
   for (let i = 0; i <= 40; i++) { const t = i / 40, k = t < .55 ? 0 : 1, a = st[k], b = st[k + 1], u = (t - a[0]) / (b[0] - a[0]), al = a[4] + (b[4] - a[4]) * u, ch = (j) => Math.round((a[j] * a[4] * (1 - u) + b[j] * b[4] * u) / al); g.addColorStop(t, `rgba(${ch(1)},${ch(2)},${ch(3)},${al.toFixed(3)})`); }
   c.fillStyle = g; c.fillRect(0, 0, 1000, 700);
 }
+
+// 長押し（タッチ）のメニューは出さない。マウスの右クリックはそのまま
+['#room', '#game'].forEach((q) => { let touch = false; $(q).addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; }, true); $(q).addEventListener('contextmenu', (e) => { if (touch) e.preventDefault(); }); });
+bon.addEventListener('pointercancel', () => bon.dispatchEvent(new PointerEvent('pointerup')));
 
 // ---- 毎フレーム：Bonくん、ふきだし、夜の明かり、スマホの視点 ----
 let userPan = 0;
@@ -1373,18 +1379,19 @@ const Game = (() => {
     $('#gfinal').textContent = m; $('#gbest').textContent = 'いままでで いちばん：' + bb + 'm';
     $('#gend').hidden = false; ['#gagain', '#gback'].forEach((id, k) => drawn($(id), () => roughBox($(id), { seed: 140 + k, r: 99, w: 3.2, jit: 1.9, tail: true }))); drawn($('#gend'), () => roughCut($('#gend'), 150));
   }
-  function close() { if (!api.on) return; api.on = false; const m = st.dist ? meters() : 0; playing = false; cancelAnimationFrame(raf); el.hidden = true; el.classList.remove('in'); document.body.style.overflow = ''; wake(); act((id) => popRug(id, m)); }
+  function close() { if (!api.on) return; api.on = false; const m = st.dist ? meters() : 0; playing = false; cancelAnimationFrame(raf); el.hidden = true; el.classList.remove('in'); document.body.style.overflow = ''; document.body.classList.remove('playing'); wake(); act((id) => popRug(id, m)); }
   const api = {
     on: false,
     open() {
-      api.on = true; size(); reset(); el.hidden = false; el.classList.add('in'); document.body.style.overflow = 'hidden';
+      api.on = true; size(); reset(); el.hidden = false; el.classList.add('in'); document.body.style.overflow = 'hidden'; document.body.classList.add('playing');
       $('#gstart').hidden = false; $('#gend').hidden = true; playing = false; last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame);
       drawn($('#gplay'), () => roughBox($('#gplay'), { seed: 131, r: 99, w: 3.2, jit: 1.9, tail: true })); drawn($('#gstart'), () => roughCut($('#gstart'), 133));
     },
   };
   $('#gplay').onclick = start; $('#gagain').onclick = start; $('#gback').onclick = close; $('#gx').onclick = close;
   cv.addEventListener('pointerdown', (e) => { e.preventDefault(); jump(); });
-  addEventListener('pointerup', () => { st.hold = false; });
+  cv.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });   // iPhoneの長押し（虫めがね・選択）を止める
+  addEventListener('pointerup', () => { st.hold = false; }); addEventListener('pointercancel', () => { st.hold = false; });
   addEventListener('keydown', (e) => { if (!api.on) return; if (e.key === 'Escape') close(); if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) jump(); } });
   addEventListener('keyup', (e) => { if (e.code === 'Space') st.hold = false; });
   addEventListener('resize', () => { if (api.on) size(); });
