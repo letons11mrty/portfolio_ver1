@@ -513,6 +513,7 @@
   label('.cmp', '左右に動かす');
   label('.thumbs a', '拡大');
   label('.pin', '選ぶ');
+  label('.phones', '次の画面へ');
   label('.mail', 'メールを書く');
   const mouse = { x: -100, y: -100 };
   const pos = { x: -100, y: -100 };
@@ -526,7 +527,7 @@
   }
   function setLabel(target) {
     const host = target && target.closest ? target.closest('[data-cursor]') : null;
-    const active = Boolean(host && host.classList.contains('is-active'));
+    const active = Boolean(host && host.classList.contains('is-active') && !host.classList.contains('pin'));
     const text = host && !active ? host.dataset.cursor : '';
     if (cursorLabel.textContent !== text) cursorLabel.textContent = text;
     cursor.classList.toggle('has-label', Boolean(text));
@@ -652,22 +653,78 @@
     screen.addEventListener('pointerleave', () => { clearInterval(timer); screen.classList.remove('is-sliding'); });
   });
 
-  // ---- Hacolio：オンボーディングの街。建物を選び、もう一度押すと中へ ----
+  // ---- Hacolio：街の建物を選び、もう一度押すと中へ。スマホの画面も、その場所の画面に切り替わる ----
   const pins = [...document.querySelectorAll('.pin')];
   const note = document.querySelector('.town-note');
-  pins.forEach((pin) => {
-    pin.addEventListener('click', () => {
-      const name = pin.querySelector('span').textContent;
-      if (pin.classList.contains('is-active') && pin.dataset.picked) {
-        note.textContent = `「${name}」の中へ。アプリでは部屋や棚をたどって、しまった場所まで行けます`;
-        if (!reduced.matches) pin.querySelector('b').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'ease-out' });
-        return;
-      }
-      pins.forEach((p) => { p.classList.toggle('is-active', p === pin); p.setAttribute('aria-pressed', String(p === pin)); delete p.dataset.picked; });
-      pin.dataset.picked = '1';
-      note.textContent = `「${name}」を選びました。もう一度押すと中に入れます`;
+  const phones = document.querySelector('.phones');
+  if (pins.length && phones) {
+    const views = [...phones.querySelectorAll('.sp-view')];
+    const town = { note: note.textContent, shots: views.map((v) => ({ src: v.firstElementChild.getAttribute('src'), alt: v.firstElementChild.alt })) };
+    const places = pins.map((p) => ({
+      note: p.dataset.note,
+      shots: [{ src: p.dataset.leftSrc, alt: p.dataset.leftAlt }, { src: p.dataset.rightSrc, alt: p.dataset.rightAlt }],
+    }));
+    let picked = -1;  // 1回押して選んだ建物
+    let inside = -1;  // いま中にいる建物（-1は街）
+    let turn = 0;
+    const load = ({ src, alt }) => {
+      const img = new Image(780, 1688);
+      img.alt = alt;
+      img.src = src;
+      return img.decode().then(() => img, () => img);
+    };
+    const hint = () => {
+      pins.forEach((p, n) => { p.dataset.cursor = picked !== n ? '選ぶ' : inside === n ? '街に戻る' : '中に入る'; });
+      setLabel(document.querySelector('.pin:hover, .phones:hover'));
+    };
+    const choose = (i) => pins.forEach((p, n) => { p.classList.toggle('is-active', n === i); p.setAttribute('aria-pressed', String(n === i)); });
+
+    async function show(i) {
+      const back = i < 0;
+      const place = back ? town : places[i];
+      inside = i;
+      picked = i;
+      choose(back ? 0 : i); // 街の画面では、はじめと同じく自宅が選ばれている
+      note.textContent = place.note;
+      hint();
+      const my = ++turn;
+      const next = await Promise.all(place.shots.map(load));
+      if (my !== turn) return; // 読み込みを待つ間に、別の建物へ進んだ
+      views.forEach((view, n) => {
+        const old = view.lastElementChild;
+        view.querySelectorAll('img').forEach((img) => { if (img !== old) img.remove(); });
+        view.append(next[n]);
+        if (reduced.matches) { old.remove(); return; }
+        const side = back ? -1 : 1;
+        const time = { duration: 520, delay: n * 90, easing: 'cubic-bezier(.22, .8, .2, 1)', fill: 'backwards' };
+        old.animate([{ transform: 'none' }, { transform: `translateX(${side * -28}%)` }], { ...time, fill: 'both' });
+        next[n].animate([{ transform: `translateX(${side * 100}%)` }, { transform: 'none' }], time).finished.then(() => old.remove(), () => {});
+      });
+      // スマホでは街の下に画面があるので、見えていなければ見える分だけ送る
+      const under = phones.getBoundingClientRect().top - note.getBoundingClientRect().bottom >= 0;
+      const hidden = views[0].getBoundingClientRect().bottom + 16 - innerHeight;
+      if (under && hidden > 0) scrollBy({ top: hidden, behavior: reduced.matches ? 'auto' : 'smooth' });
+    }
+
+    pins.forEach((pin, i) => {
+      pin.addEventListener('click', () => {
+        const name = pin.querySelector('span').textContent;
+        if (picked === i && inside === i) { show(-1); return; }
+        if (picked === i) {
+          if (!reduced.matches) pin.querySelector('b').animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 500, easing: 'ease-out' });
+          show(i);
+          return;
+        }
+        picked = i;
+        choose(i);
+        hint();
+        places[i].shots.forEach(load); // 次に押したとき、すぐ切り替わるように
+        note.textContent = inside === i ? places[i].note : `「${name}」を選びました。もう一度押すと中に入れます`;
+      });
     });
-  });
+    // スマホの絵を押しても、自宅 → 会社 → 実家 → 街 の順に進む
+    phones.addEventListener('click', () => show(inside + 1 < places.length ? inside + 1 : -1));
+  }
 
   // ---- 操作デモ：押したときに初めて動画を読み込む ----
   document.querySelectorAll('.demo[data-src]').forEach((button) => {

@@ -434,7 +434,7 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
 .stage-hacolio { align-items: start; perspective: none; color: #000; }
 .town { grid-column: 1 / 8; }
 .town-copy { font-size: clamp(34px, 4.5vw, 88px); line-height: 1.32; letter-spacing: -.045em; }
-.town-map { position: relative; margin-top: clamp(16px, 3vw, 48px); }
+.town-map { position: relative; container-type: inline-size; margin-top: clamp(16px, 3vw, 48px); }
 .town-map img { width: 100%; transition: transform 900ms var(--ease); }
 .town:hover .town-map img { transform: translateY(-4px) rotate(-.4deg); }
 .pin {
@@ -442,7 +442,10 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
   display: grid; justify-items: center;
   padding: 0; border: 0; background: none; cursor: pointer;
   transform: translate(-50%, -100%);
+  touch-action: manipulation; /* 続けて2回押しても、画面が拡大しないように */
 }
+/* 番号だけでなく、下の建物を押しても選べる */
+.pin::before { content: ''; position: absolute; top: 100%; left: 50%; width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2); clip-path: polygon(50% 0, 100% 34%, 100% 72%, 50% 100%, 0 72%, 0 34%); }
 .pin b {
   order: 2; position: relative;
   display: grid; place-items: center;
@@ -462,6 +465,10 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
 .town-note { margin-top: 12px; font-size: 14px; line-height: 1.7; }
 .phones { grid-column: 8 / 13; display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start; padding-left: 12%; }
 .phones .shot-sp { grid-row: auto; grid-column: auto; padding: 6px; }
+/* 建物に入ると、アプリと同じように次の画面が横から入ってくる */
+.phones { cursor: pointer; }
+.sp-view { position: relative; display: block; overflow: hidden; border-radius: clamp(13px, 1.75vw, 30px); aspect-ratio: 780 / 1688; }
+.phones .sp-view img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
 .phones .shot-sp:nth-child(2) { margin-top: clamp(48px, 9vw, 168px); margin-bottom: clamp(-120px, -7vw, -60px); }
 
 /* ---------- 作品の説明：置き方を作品ごとに変える ---------- */
@@ -820,12 +827,13 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
   .shot-photo { grid-column: 6 / 13; grid-row: 2; margin: -28px 0 -64px; }
   .is-c .stage { background: var(--tint); }
   .is-d .screen-shot { aspect-ratio: 5 / 4; object-position: 0 0; }
-  .shot-sp { padding: 1.2%; border-radius: 17px; } .shot-sp img { border-radius: 14px; }
+  .shot-sp { padding: 1.2%; border-radius: 17px; } .shot-sp :is(img, .sp-view) { border-radius: 14px; }
   .sound { position: relative; max-width: none; padding: 12px 14px; }
 
   .town { grid-column: 1 / -1; }
   .town-copy { font-size: 34px; }
   .town-map { margin: 48px -4px 0; }
+  .town-note { min-height: 3.4em; } /* 文が2行になっても、下のスマホの絵が動かないように */
   .phones { grid-column: 1 / -1; margin-top: 32px; padding: 0 0 0 14%; }
   .phones .shot-sp { grid-column: auto; grid-row: auto; margin: 0; padding: 4px; }
   .phones .shot-sp:nth-child(2) { margin: 56px 0 -88px; }
