@@ -69,7 +69,7 @@ h1, h2, h3, p, dd, .grow-list button { word-break: auto-phrase; text-wrap: prett
 button { font: inherit; font-variation-settings: inherit; letter-spacing: inherit; color: inherit; }
 
 /* 欧文だけの文字：Switzer本来の太さで、数字の幅をそろえる */
-.bar-now, .reel-name, .reel-cap b, .reel-cap i, .work-title, .work-no, .work-meta div:first-child dd, .tools dd, .mail, .social, .about-facts [lang="en"], .demo-invite-dialog .eyebrow {
+.bar-now, .reel-name, .tour-app span, .reel-cap b, .reel-cap i, .work-title, .work-no, .work-meta div:first-child dd, .tools dd, .mail, .social, .about-facts [lang="en"], .demo-invite-dialog .eyebrow {
   font-family: var(--font-en); font-variation-settings: normal;
 }
 /* 太い和文：混ざる英数字も、和文の500に合わせる */
@@ -589,7 +589,8 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
 .tour-tab { position: relative; grid-column: 3 / 13; overflow: hidden; }
 .tour-tab img { display: block; width: 100%; height: auto; }
 .tour-tab img + img { position: absolute; inset: 0; transition: clip-path 800ms var(--ease); }
-.tour-icon { grid-column: 9 / 13; grid-row: 1; align-self: end; justify-self: end; width: clamp(104px, 11.5vw, 220px); height: auto; border-radius: 21.9%; }
+.tour-app { grid-column: 9 / 13; grid-row: 1; align-self: end; justify-self: end; width: clamp(104px, 11.5vw, 220px); margin: 0; text-align: center; font-size: clamp(20px, 2vw, 38px); font-weight: 600; line-height: 1; letter-spacing: -.02em; }
+.tour-app img { display: block; width: 100%; height: auto; margin-bottom: .55em; border-radius: 21.9%; }
 /* 押したところ */
 .is-tap .tour-sp::after, .tour-tab.is-tap::after { content: ''; position: absolute; left: var(--tx); top: var(--ty); width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; background: rgb(0 0 0 / .42); box-shadow: 0 0 0 2px rgb(255 255 255 / .85); animation: tour-tap 620ms ease both; pointer-events: none; }
 @keyframes tour-tap { 0% { opacity: 0; transform: scale(1.7); } 45% { opacity: 1; transform: scale(.8); } 65% { opacity: 1; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.9); } }
@@ -897,7 +898,7 @@ html.is-in-work .bar-now { opacity: 1; transform: none; }
   .js .flow li:not(.is-now) > button { opacity: .5; }
   .js .flow .tour-sp { transition: clip-path 620ms var(--ease); }
   .js .flow li:not(.is-on) .tour-sp { opacity: 1; transform: none; clip-path: inset(0 0 0 100%); pointer-events: none; }
-  .tour-icon { grid-column: 1 / -1; grid-row: auto; width: 96px; margin-top: 40px; }
+  .tour-app { grid-column: 1 / -1; grid-row: auto; width: 96px; margin-top: 40px; font-size: 19px; }
   .tour-dv { grid-template-columns: 1fr; }
   .tour-dv .tour-sp { width: 36%; margin: -26% 0 0 auto; }
   .tour-tab, .is-tab .tour-tab { grid-column: 1 / -1; margin: 0 calc(var(--gutter) * -1); }
