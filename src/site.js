@@ -93,7 +93,7 @@
     });
     root.classList.toggle('is-in-work', Boolean(current));
     if (current) {
-      nowNo.textContent = current.id.slice(-2);
+      nowNo.textContent = current.querySelector('.work-no').textContent;
       nowTitle.textContent = current.dataset.title;
     }
     if (scrollY > innerHeight * .6) paint(null);
@@ -135,9 +135,56 @@
       if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
     }), { rootMargin: '0px 0px -10% 0px' });
     targets.forEach((el) => io.observe(el));
+    // ページの途中へ飛んだとき（再読み込みや戻る操作）は、切り抜いた面が「見えていない」と判定されることがあるので、止まったところで見直す
+    let settle = 0;
+    const reveal = () => targets.forEach((el) => {
+      if (el.classList.contains('is-in')) return;
+      const r = el.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight * .9) { el.classList.add('is-in'); io.unobserve(el); }
+    });
+    window.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(reveal, 160); }, { passive: true });
   } else {
     targets.forEach((el) => el.classList.add('is-in'));
   }
+
+  // ---- Hacolioの使い方：見えている間だけ、画面を押して次へ進む ----
+  const narrow = window.matchMedia('(max-width: 760px)');
+  const inView = (el, on, off) => {
+    if (!('IntersectionObserver' in window)) { on(); return; }
+    new IntersectionObserver(([e]) => (e.isIntersecting ? on() : off && off()), { threshold: .35 }).observe(el);
+  };
+  document.querySelectorAll('[data-flow]').forEach((flow) => {
+    const steps = [...flow.children];
+    let at = -1; let timer = 0; let seen = false; let held = false;
+    const show = (i) => {
+      at = i;
+      steps.forEach((li, n) => { li.classList.toggle('is-on', n <= i); li.classList.toggle('is-now', n === i); li.classList.remove('is-tap'); });
+    };
+    const wait = (fn, ms) => { clearTimeout(timer); timer = setTimeout(fn, ms); };
+    const play = () => {
+      if (!seen || held) return;
+      if (at >= steps.length - 1) { if (narrow.matches) wait(() => { show(0); wait(play, 900); }, 2600); return; } // PCは並べたまま、スマホはくり返す
+      const go = () => { show(at + 1); wait(play, narrow.matches ? 1500 : 750); };
+      if (at >= 0 && 'tap' in steps[at].dataset) { steps[at].classList.add('is-tap'); wait(go, 460); } else go();
+    };
+    if (reduced.matches) show(narrow.matches ? 0 : steps.length - 1);
+    else inView(flow, () => { seen = true; play(); }, () => { seen = false; clearTimeout(timer); steps.forEach((li) => li.classList.remove('is-tap')); });
+    steps.forEach((li, i) => li.querySelector('button').addEventListener('click', () => {
+      clearTimeout(timer);
+      if (reduced.matches) { if (narrow.matches) show(i); return; }
+      show(i); held = narrow.matches; // スマホで選んだら、その画面で止める
+      wait(play, 750);
+    }));
+    narrow.addEventListener('change', () => { held = false; if (reduced.matches) show(narrow.matches ? 0 : steps.length - 1); else play(); });
+  });
+  document.querySelectorAll('[data-seen]').forEach((el) => inView(el, () => el.classList.add('is-on')));
+  document.querySelectorAll('[data-tab]').forEach((tab) => {
+    let timer = 0;
+    if (reduced.matches) { tab.classList.add('is-open'); return; }
+    const list = () => { tab.classList.remove('is-open'); timer = setTimeout(tap, 1500); };
+    const tap = () => { tab.classList.add('is-tap'); timer = setTimeout(() => { tab.classList.add('is-open'); timer = setTimeout(() => { tab.classList.remove('is-tap'); timer = setTimeout(list, 2800); }, 700); }, 460); };
+    inView(tab, () => { clearTimeout(timer); timer = setTimeout(tap, 900); }, () => { clearTimeout(timer); tab.classList.remove('is-tap', 'is-open'); });
+  });
 
   /* ---------- 強調の帯：紹介文が読める高さまで来たら、1度だけ引く ---------- */
   const marks = document.querySelectorAll('.mk:not(.is-drawn)');
